@@ -1,0 +1,246 @@
+import { useState } from 'react'
+import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
+
+export function TopBar() {
+  return (
+    <div className="topbar">
+      <span>Hotline: 09610 000000</span>
+      <span>Same-day delivery inside Dhaka on orders before 3 PM</span>
+      <span>100% genuine medicines</span>
+    </div>
+  )
+}
+
+export function ServiceCards({ onUpload }) {
+  return (
+    <section className="section">
+      <p className="kicker">Every service</p>
+      <h2 className="section-title">What do you need today?</h2>
+      <div className="service-grid">
+        {services.map((s) => (
+          <button key={s.id} className="service-card" onClick={s.id === 'upload' ? onUpload : undefined}>
+            <span className="service-icon">{s.icon}</span>
+            <span className="service-name">{s.title}</span>
+            <span className="service-desc">{s.desc}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function CategoryGrid({ active, onPick }) {
+  const cats = [
+    { id: 'medicine', name: 'Medicine', note: 'Rx + OTC' },
+    { id: 'vitamins', name: 'Vitamins & Supplements', note: 'Daily vitality' },
+    { id: 'personal-care', name: 'Personal Care', note: 'Skin, hygiene, beauty' },
+    { id: 'baby-care', name: 'Baby Care', note: 'Mom & baby essentials' },
+    { id: 'devices', name: 'Health Devices', note: 'BP, glucose, thermometers' },
+    { id: 'first-aid', name: 'First Aid', note: 'Emergency basics' },
+  ]
+  return (
+    <section className="section">
+      <p className="kicker">Shop by category</p>
+      <h2 className="section-title">Everything your family needs</h2>
+      <div className="cat-grid">
+        {cats.map((c) => (
+          <button key={c.id} className={`cat-card ${active === c.id ? 'active' : ''}`} onClick={() => onPick(c.id)}>
+            <span className="cat-name">{c.name}</span>
+            <span className="cat-note">{c.note}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function ConcernTiles({ active, onPick }) {
+  return (
+    <section className="section">
+      <p className="kicker">Start with a symptom</p>
+      <h2 className="section-title">Care by health condition</h2>
+      <div className="chips">
+        {concerns.map((c) => (
+          <button key={c.id} className={`chip ${active === c.id ? 'active' : ''}`} onClick={() => onPick(active === c.id ? null : c.id)}>
+            {c.name}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Steps() {
+  const steps = [
+    { n: 1, t: 'Search', d: 'Find your medicine by brand, generic name or manufacturer. Prices are shown upfront.' },
+    { n: 2, t: 'Upload prescription', d: 'For Rx items, upload a photo of your prescription. Licensed pharmacists verify it within minutes.' },
+    { n: 3, t: 'Get home delivery', d: 'Same-day delivery inside Dhaka, 1 to 3 days nationwide. Pay by bKash, Nagad, card or cash.' },
+  ]
+  return (
+    <section className="section">
+      <p className="kicker">How it works</p>
+      <h2 className="section-title">Order medicine in 3 easy steps</h2>
+      <div className="steps">
+        {steps.map((s) => (
+          <div key={s.n} className="step">
+            <span className="step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Collections() {
+  return (
+    <section className="section">
+      <p className="kicker">Curated collections</p>
+      <h2 className="section-title">For the season, for the family</h2>
+      <div className="collections">
+        {collections.map((c) => (
+          <div key={c.id} className="collection-card">
+            <p className="collection-count">The collection · {c.items} items</p>
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function WhyUs() {
+  const points = [
+    { t: '100% authentic medicines', d: 'Sourced directly from licensed manufacturers and authorised distributors. No third-party marketplace stock.' },
+    { t: 'Licensed pharmacist team', d: 'Every order passes a clinical review by registered pharmacists before dispatch.' },
+    { t: 'Fast home delivery', d: 'Same-day in Dhaka, nationwide in 1 to 3 days. Cold-chain bags for temperature-sensitive items.' },
+    { t: 'Widest product range', d: '5,000+ products across medicine, devices, baby care, beauty and wellness.' },
+    { t: 'Secure & flexible payment', d: 'bKash, Nagad, cards and cash on delivery, protected end to end.' },
+    { t: 'Easy returns & support', d: 'Damaged or wrong item? Our care team resolves it within 24 hours.' },
+  ]
+  return (
+    <section className="section">
+      <p className="kicker">Why us</p>
+      <h2 className="section-title">What you can count on, every order</h2>
+      <div className="why-grid">
+        {points.map((p) => (
+          <div key={p.t} className="why-card">
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Doctors() {
+  return (
+    <section className="section">
+      <p className="kicker">Meet the doctors</p>
+      <h2 className="section-title">Find a doctor</h2>
+      <div className="doc-grid">
+        {doctors.map((d) => (
+          <div key={d.id} className="doc-card">
+            <div className="doc-avatar">{d.name.replace('Dr. ', '').charAt(0)}</div>
+            <h3>{d.name}</h3>
+            <p className="doc-spec">{d.speciality} · ★ {d.rating}</p>
+            <p className="doc-hosp">{d.hospital}</p>
+            <p className="doc-mode">{d.mode}</p>
+            <div className="doc-foot">
+              <span className="price">৳{d.fee}</span>
+              <button className="add-btn small" onClick={() => alert('Demo booking — connect the consultation flow here.')}>Book</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function LabTests() {
+  return (
+    <section className="section">
+      <p className="kicker">Diagnostics</p>
+      <h2 className="section-title">Common lab tests, compared by lab</h2>
+      <div className="lab-grid">
+        {labTests.map((t) => (
+          <div key={t.id} className="lab-card">
+            <h3>{t.name}</h3>
+            <p className="lab-labs">Prices {t.labs} · home sample collection</p>
+            <div className="price-row">
+              <span className="price">৳{t.price}</span>
+              <span className="old">৳{t.oldPrice}</span>
+            </div>
+            <button className="add-btn" onClick={() => alert('Demo — lab booking flow goes here.')}>Book Test</button>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function AppBanner() {
+  return (
+    <section className="app-banner">
+      <div>
+        <h2>Order medicine anytime</h2>
+        <p>Search, upload prescriptions and track delivery from your phone.</p>
+      </div>
+      <div className="app-btns">
+        <button onClick={() => alert('Demo link — Google Play badge goes here.')}>Get it on Google Play</button>
+        <button onClick={() => alert('Demo link — App Store badge goes here.')}>Download on the App Store</button>
+      </div>
+    </section>
+  )
+}
+
+export function Faq() {
+  const [openIdx, setOpenIdx] = useState(0)
+  return (
+    <section className="section">
+      <p className="kicker">Good to know</p>
+      <h2 className="section-title">Frequently asked questions</h2>
+      <div className="faq">
+        {faqs.map((f, i) => (
+          <div key={f.q} className="faq-item">
+            <button className="faq-q" onClick={() => setOpenIdx(openIdx === i ? -1 : i)}>
+              {f.q}<span>{openIdx === i ? '−' : '+'}</span>
+            </button>
+            {openIdx === i && <p className="faq-a">{f.a}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="foot-grid">
+        <div>
+          <p className="logo">Medi<span>Store</span></p>
+          <p>Your trusted online pharmacy. Genuine medicines, licensed pharmacists, delivered to your door.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <p>Medicine</p><p>Vitamins & Supplements</p><p>Health Devices</p><p>Baby Care</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <p>Upload Prescription</p><p>Doctor Consultation</p><p>Lab Tests</p><p>Wellness Packages</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Hotline: 09610 000000</p>
+          <p>WhatsApp: +880 1XXX-XXXXXX</p>
+          <p>Dhanmondi, Dhaka-1205, Bangladesh</p>
+        </div>
+      </div>
+      <p className="foot-note">Pharmacy E-Commerce Demo · Built with React.js · Design and code are an original redesign for demo purposes</p>
+    </footer>
+  )
+}
