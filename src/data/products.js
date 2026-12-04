@@ -10,18 +10,18 @@ export const categories = [
 ]
 
 export const products = [
-  { id: 1, name: 'Paracetamol 500mg', brand: 'Square', category: 'medicine', price: 60, oldPrice: 80, unit: '30 tablets', rating: 4.8, rx: false, tag: 'Best Seller' },
-  { id: 2, name: 'Vitamin C 1000mg', brand: 'Nature Made', category: 'vitamins', price: 850, oldPrice: 1050, unit: '20 effervescent tablets', rating: 4.7, rx: false, tag: '' },
-  { id: 3, name: 'Omeprazole 20mg', brand: 'Beximco', category: 'medicine', price: 140, oldPrice: 0, unit: '50 capsules', rating: 4.6, rx: true, tag: '' },
-  { id: 4, name: 'Digital Thermometer', brand: 'Omron', category: 'devices', price: 350, oldPrice: 450, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
-  { id: 5, name: 'Cetirizine 10mg', brand: 'Renata', category: 'medicine', price: 90, oldPrice: 0, unit: '100 tablets', rating: 4.5, rx: false, tag: '' },
-  { id: 6, name: 'Baby Diaper Pant M', brand: 'Huggies', category: 'baby-care', price: 1150, oldPrice: 1350, unit: '48 pieces', rating: 4.8, rx: false, tag: '' },
-  { id: 7, name: 'Hand Sanitizer 200ml', brand: 'Sepnil', category: 'personal-care', price: 180, oldPrice: 220, unit: '200 ml', rating: 4.4, rx: false, tag: '' },
-  { id: 8, name: 'First Aid Box', brand: 'MediKit', category: 'first-aid', price: 950, oldPrice: 1200, unit: '42 items', rating: 4.7, rx: false, tag: 'New' },
-  { id: 9, name: 'Vitamin D3 2000 IU', brand: 'HealthAid', category: 'vitamins', price: 720, oldPrice: 0, unit: '60 softgels', rating: 4.6, rx: false, tag: '' },
-  { id: 10, name: 'Blood Pressure Monitor', brand: 'Omron', category: 'devices', price: 2850, oldPrice: 3400, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
-  { id: 11, name: 'Amoxicillin 250mg', brand: 'Square', category: 'medicine', price: 220, oldPrice: 0, unit: '50 capsules', rating: 4.5, rx: true, tag: '' },
-  { id: 12, name: 'Moisturizing Cream', brand: 'CeraVe', category: 'personal-care', price: 1450, oldPrice: 1750, unit: '177 ml', rating: 4.8, rx: false, tag: '' },
+  { id: 1, img: '/images/p1.webp', name: 'Paracetamol 500mg', brand: 'Square', category: 'medicine', price: 60, oldPrice: 80, unit: '30 tablets', rating: 4.8, rx: false, tag: 'Best Seller' },
+  { id: 2, img: '/images/p2.webp', name: 'Vitamin C 1000mg', brand: 'Nature Made', category: 'vitamins', price: 850, oldPrice: 1050, unit: '20 effervescent tablets', rating: 4.7, rx: false, tag: '' },
+  { id: 3, img: '/images/p3.webp', name: 'Omeprazole 20mg', brand: 'Beximco', category: 'medicine', price: 140, oldPrice: 0, unit: '50 capsules', rating: 4.6, rx: true, tag: '' },
+  { id: 4, img: '/images/p4.webp', name: 'Digital Thermometer', brand: 'Omron', category: 'devices', price: 350, oldPrice: 450, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
+  { id: 5, img: '/images/p5.webp', name: 'Cetirizine 10mg', brand: 'Renata', category: 'medicine', price: 90, oldPrice: 0, unit: '100 tablets', rating: 4.5, rx: false, tag: '' },
+  { id: 6, img: '/images/p6.webp', name: 'Baby Diaper Pant M', brand: 'Huggies', category: 'baby-care', price: 1150, oldPrice: 1350, unit: '48 pieces', rating: 4.8, rx: false, tag: '' },
+  { id: 7, img: '/images/p7.webp', name: 'Hand Sanitizer 200ml', brand: 'Sepnil', category: 'personal-care', price: 180, oldPrice: 220, unit: '200 ml', rating: 4.4, rx: false, tag: '' },
+  { id: 8, img: '/images/p8.webp', name: 'First Aid Box', brand: 'MediKit', category: 'first-aid', price: 950, oldPrice: 1200, unit: '42 items', rating: 4.7, rx: false, tag: 'New' },
+  { id: 9, img: '/images/p9.webp', name: 'Vitamin D3 2000 IU', brand: 'HealthAid', category: 'vitamins', price: 720, oldPrice: 0, unit: '60 softgels', rating: 4.6, rx: false, tag: '' },
+  { id: 10, img: '/images/p10.webp', name: 'Blood Pressure Monitor', brand: 'Omron', category: 'devices', price: 2850, oldPrice: 3400, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
+  { id: 11, img: '/images/p11.webp', name: 'Amoxicillin 250mg', brand: 'Square', category: 'medicine', price: 220, oldPrice: 0, unit: '50 capsules', rating: 4.5, rx: true, tag: '' },
+  { id: 12, img: '/images/p12.webp', name: 'Moisturizing Cream', brand: 'CeraVe', category: 'personal-care', price: 1450, oldPrice: 1750, unit: '177 ml', rating: 4.8, rx: false, tag: '' },
 ]
 
 // ---- Extra demo data (functionality inspired by BD online pharmacies) ----
@@ -55,10 +55,10 @@ export const collections = [
 ]
 
 export const doctors = [
-  { id: 1, name: 'Dr. Farhana Ahmed', speciality: 'Cardiology', hospital: 'United Hospital, Dhaka', fee: 1200, mode: 'Video + Chamber', rating: 4.9 },
-  { id: 2, name: 'Dr. Tanvir Hasan', speciality: 'Medicine', hospital: 'Square Hospital, Dhaka', fee: 800, mode: 'Video', rating: 4.8 },
-  { id: 3, name: 'Dr. Nusrat Jahan', speciality: 'Dermatology', hospital: 'Popular Diagnostics, Dhanmondi', fee: 1000, mode: 'Chamber', rating: 4.9 },
-  { id: 4, name: 'Dr. Arif Chowdhury', speciality: 'Paediatrics', hospital: 'Evercare Hospital, Dhaka', fee: 900, mode: 'Video + Chamber', rating: 4.7 },
+  { id: 1, img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80&auto=format&fit=crop', name: 'Dr. Farhana Ahmed', speciality: 'Cardiology', hospital: 'United Hospital, Dhaka', fee: 1200, mode: 'Video + Chamber', rating: 4.9 },
+  { id: 2, img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&auto=format&fit=crop', name: 'Dr. Tanvir Hasan', speciality: 'Medicine', hospital: 'Square Hospital, Dhaka', fee: 800, mode: 'Video', rating: 4.8 },
+  { id: 3, img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80&auto=format&fit=crop', name: 'Dr. Nusrat Jahan', speciality: 'Dermatology', hospital: 'Popular Diagnostics, Dhanmondi', fee: 1000, mode: 'Chamber', rating: 4.9 },
+  { id: 4, img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&auto=format&fit=crop', name: 'Dr. Arif Chowdhury', speciality: 'Paediatrics', hospital: 'Evercare Hospital, Dhaka', fee: 900, mode: 'Video + Chamber', rating: 4.7 },
 ]
 
 export const labTests = [
