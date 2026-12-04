@@ -153,13 +153,26 @@ export default function HomePage() {
         </main>
       </section>
 
-      <section className="promo-banner">
-        <img src="/images/promo.webp" alt="" />
-        <div className="promo-copy">
-          <p className="kicker">Wellness sale</p>
-          <h2>Up to 30% off vitamins and supplements</h2>
-          <p>Stock up on daily wellness essentials from trusted brands. Offer valid while stock lasts.</p>
-          <button className="btn-primary" onClick={() => pickCategory('vitamins')}>Shop the sale</button>
+      <section className="promo-duo">
+        <div className="promo-banner">
+          <img src="/images/promo.webp" alt="" />
+          <div className="promo-shade" />
+          <div className="promo-copy">
+            <p className="kicker">Wellness sale</p>
+            <h2>Up to 30% off vitamins and supplements</h2>
+            <p>Stock up on daily wellness essentials from trusted brands. Offer valid while stock lasts.</p>
+            <button className="btn-primary" onClick={() => pickCategory('vitamins')}>Shop the sale</button>
+          </div>
+        </div>
+        <div className="promo-banner">
+          <img src="/images/promo2.webp" alt="" />
+          <div className="promo-shade light" />
+          <div className="promo-copy light">
+            <p className="kicker">Baby &amp; mom care</p>
+            <h2>Gentle care for moms and little ones</h2>
+            <p>Diapers, lotions, wipes and everyday baby essentials from brands parents trust.</p>
+            <button className="btn-primary" onClick={() => pickCategory('baby-care')}>Shop baby care</button>
+          </div>
         </div>
       </section>
 
