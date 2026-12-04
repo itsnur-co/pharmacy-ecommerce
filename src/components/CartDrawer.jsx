@@ -1,7 +1,9 @@
 import { useCart } from '../context/CartContext'
+import { useNav } from '../context/NavContext'
 
 export default function CartDrawer({ open, onClose }) {
-  const { items, setQty, remove, total, clear } = useCart()
+  const { items, setQty, remove, total } = useCart()
+  const { go } = useNav()
   if (!open) return null
   return (
     <div className="drawer-wrap">
@@ -29,8 +31,8 @@ export default function CartDrawer({ open, onClose }) {
         {items.length > 0 && (
           <>
             <div className="total-row"><span>Total</span><strong>৳{total}</strong></div>
-            <button className="checkout-btn" onClick={() => { alert('Demo checkout — connect a real checkout flow here.'); clear(); onClose() }}>
-              Checkout
+            <button className="checkout-btn" onClick={() => { onClose(); go('checkout') }}>
+              Proceed to Checkout
             </button>
           </>
         )}
