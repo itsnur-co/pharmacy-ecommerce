@@ -264,3 +264,28 @@ img { display: block; max-width: 100%; }
   .search { display: none; }
   .field-grid { grid-template-columns: 1fr; }
   }
+/* ---------- Footer (Arogga-style layout) ---------- */
+.foot-top { max-width: 1440px; margin: 0 auto 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.foot-tag { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.value-props { display: flex; gap: 28px; flex-wrap: wrap; }
+.value-prop { display: flex; gap: 10px; align-items: center; }
+.vp-icon { width: 38px; height: 38px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: none; }
+.value-prop strong { display: block; color: var(--ink); font-size: 14px; }
+.value-prop small { color: var(--muted); font-size: 12.5px; }
+.site-footer .foot-grid { max-width: 1440px; }
+.foot-grid.four { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.partner-row { max-width: 1440px; margin: 30px auto 0; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+.partner-note { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+.pay-tiles { display: flex; gap: 8px; flex-wrap: wrap; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; }
+.tile.bkash { color: #e2136e; }
+.tile.nagad { color: #ed1c24; }
+.tile.rocket { color: #8c3494; }
+.tile.upay { color: #00a651; }
+.foot-apps { max-width: 1440px; margin: 30px auto 0; padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+.social-row { display: flex; gap: 8px; margin-top: 4px; }
+.social-dot { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; }
+.foot-legal { margin-left: auto; }
+.foot-legal p { font-size: 13px; color: var(--muted); }
+.foot-note.center { text-align: center; max-width: 1440px; }
+@media (max-width: 860px) { .partner-row { grid-template-columns: 1fr; } .foot-legal { margin-left: 0; } }
