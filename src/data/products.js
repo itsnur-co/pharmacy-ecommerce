@@ -1,0 +1,79 @@
+// Sample pharmacy catalog data for the demo. Replace with real API data later.
+export const categories = [
+  { id: 'all', name: 'All Products' },
+  { id: 'medicine', name: 'Medicine' },
+  { id: 'vitamins', name: 'Vitamins & Supplements' },
+  { id: 'personal-care', name: 'Personal Care' },
+  { id: 'baby-care', name: 'Baby Care' },
+  { id: 'devices', name: 'Health Devices' },
+  { id: 'first-aid', name: 'First Aid' },
+]
+
+export const products = [
+  { id: 1, name: 'Paracetamol 500mg', brand: 'Square', category: 'medicine', price: 60, oldPrice: 80, unit: '30 tablets', rating: 4.8, rx: false, tag: 'Best Seller' },
+  { id: 2, name: 'Vitamin C 1000mg', brand: 'Nature Made', category: 'vitamins', price: 850, oldPrice: 1050, unit: '20 effervescent tablets', rating: 4.7, rx: false, tag: '' },
+  { id: 3, name: 'Omeprazole 20mg', brand: 'Beximco', category: 'medicine', price: 140, oldPrice: 0, unit: '50 capsules', rating: 4.6, rx: true, tag: '' },
+  { id: 4, name: 'Digital Thermometer', brand: 'Omron', category: 'devices', price: 350, oldPrice: 450, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
+  { id: 5, name: 'Cetirizine 10mg', brand: 'Renata', category: 'medicine', price: 90, oldPrice: 0, unit: '100 tablets', rating: 4.5, rx: false, tag: '' },
+  { id: 6, name: 'Baby Diaper Pant M', brand: 'Huggies', category: 'baby-care', price: 1150, oldPrice: 1350, unit: '48 pieces', rating: 4.8, rx: false, tag: '' },
+  { id: 7, name: 'Hand Sanitizer 200ml', brand: 'Sepnil', category: 'personal-care', price: 180, oldPrice: 220, unit: '200 ml', rating: 4.4, rx: false, tag: '' },
+  { id: 8, name: 'First Aid Box', brand: 'MediKit', category: 'first-aid', price: 950, oldPrice: 1200, unit: '42 items', rating: 4.7, rx: false, tag: 'New' },
+  { id: 9, name: 'Vitamin D3 2000 IU', brand: 'HealthAid', category: 'vitamins', price: 720, oldPrice: 0, unit: '60 softgels', rating: 4.6, rx: false, tag: '' },
+  { id: 10, name: 'Blood Pressure Monitor', brand: 'Omron', category: 'devices', price: 2850, oldPrice: 3400, unit: '1 piece', rating: 4.9, rx: false, tag: 'Popular' },
+  { id: 11, name: 'Amoxicillin 250mg', brand: 'Square', category: 'medicine', price: 220, oldPrice: 0, unit: '50 capsules', rating: 4.5, rx: true, tag: '' },
+  { id: 12, name: 'Moisturizing Cream', brand: 'CeraVe', category: 'personal-care', price: 1450, oldPrice: 1750, unit: '177 ml', rating: 4.8, rx: false, tag: '' },
+]
+
+// ---- Extra demo data (functionality inspired by BD online pharmacies) ----
+export const services = [
+  { id: 'order', title: 'Order Medicine', desc: 'Search 5,000+ genuine medicines and order in minutes.', icon: 'Rx' },
+  { id: 'upload', title: 'Upload Prescription', desc: 'Send a photo of your prescription, our pharmacists handle the rest.', icon: 'Up' },
+  { id: 'doctor', title: 'Doctor Consultation', desc: 'Book chamber or video visits with verified doctors, fees shown upfront.', icon: 'Dr' },
+  { id: 'lab', title: 'Lab Tests', desc: 'Compare prices across partner labs, sample collected from home.', icon: 'Lb' },
+]
+
+export const concerns = [
+  { id: 'fever', name: 'Fever & Flu' },
+  { id: 'diabetes', name: 'Diabetes Care' },
+  { id: 'heart', name: 'Heart Health' },
+  { id: 'skin', name: 'Skin Care' },
+  { id: 'gastric', name: 'Gastric & Digestion' },
+  { id: 'baby', name: 'Mom & Baby' },
+]
+
+export const productConcerns = {
+  1: ['fever'], 2: ['fever'], 3: ['gastric'], 4: ['fever'], 5: ['fever'],
+  6: ['baby'], 7: ['skin'], 8: ['fever'], 9: ['heart'], 10: ['heart'],
+  11: ['fever'], 12: ['skin'],
+}
+
+export const collections = [
+  { id: 'dengue', title: 'Dengue Season', desc: 'Test early, rehydrate, and see a physician if the fever climbs.', items: 8 },
+  { id: 'heart', title: 'Heart Health Essentials', desc: 'Make a little room for heart health.', items: 5 },
+  { id: 'everyday', title: 'Everyday Pharmacy', desc: 'The cabinet staples, at honest prices.', items: 10 },
+  { id: 'baby', title: 'Baby Care', desc: 'Gentle, safe and trusted care for your little one.', items: 7 },
+]
+
+export const doctors = [
+  { id: 1, name: 'Dr. Farhana Ahmed', speciality: 'Cardiology', hospital: 'United Hospital, Dhaka', fee: 1200, mode: 'Video + Chamber', rating: 4.9 },
+  { id: 2, name: 'Dr. Tanvir Hasan', speciality: 'Medicine', hospital: 'Square Hospital, Dhaka', fee: 800, mode: 'Video', rating: 4.8 },
+  { id: 3, name: 'Dr. Nusrat Jahan', speciality: 'Dermatology', hospital: 'Popular Diagnostics, Dhanmondi', fee: 1000, mode: 'Chamber', rating: 4.9 },
+  { id: 4, name: 'Dr. Arif Chowdhury', speciality: 'Paediatrics', hospital: 'Evercare Hospital, Dhaka', fee: 900, mode: 'Video + Chamber', rating: 4.7 },
+]
+
+export const labTests = [
+  { id: 1, name: 'CBC (Complete Blood Count)', labs: 'from 3 labs', price: 400, oldPrice: 550 },
+  { id: 2, name: 'Dengue NS1 Antigen', labs: 'from 4 labs', price: 300, oldPrice: 500 },
+  { id: 3, name: 'HbA1c (Diabetes)', labs: 'from 3 labs', price: 650, oldPrice: 850 },
+  { id: 4, name: 'Lipid Profile', labs: 'from 5 labs', price: 900, oldPrice: 1200 },
+  { id: 5, name: 'Vitamin D Total', labs: 'from 2 labs', price: 2800, oldPrice: 3500 },
+  { id: 6, name: 'TSH (Thyroid)', labs: 'from 4 labs', price: 550, oldPrice: 700 },
+]
+
+export const faqs = [
+  { q: 'How do I order medicine online?', a: 'Search by brand name, generic name or manufacturer, add items to your cart, and upload a photo of your prescription at checkout if any item needs one. Our pharmacist team reviews it and your order is dispatched.' },
+  { q: 'Do I need a prescription for every medicine?', a: 'Only prescription-only (Rx) medicines need a valid prescription. OTC products, supplements, devices and personal care items can be ordered directly.' },
+  { q: 'How fast is delivery?', a: 'Inside Dhaka, orders placed before 3 PM are delivered the same day. Other districts usually take 1 to 3 business days.' },
+  { q: 'Are the medicines genuine?', a: 'Yes. We source directly from licensed pharmaceutical companies and authorised distributors, and every order is checked by a licensed pharmacist before dispatch.' },
+  { q: 'What payment options do you accept?', a: 'bKash, Nagad, debit and credit cards, and cash on delivery.' },
+]
