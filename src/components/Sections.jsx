@@ -144,7 +144,7 @@ export function Doctors() {
       <div className="doc-grid">
         {doctors.map((d) => (
           <div key={d.id} className="doc-card">
-            <div className="doc-avatar">{d.name.replace('Dr. ', '').charAt(0)}</div>
+            {d.img ? <img className="doc-photo" src={d.img} alt={d.name} /> : <div className="doc-avatar">{d.name.replace('Dr. ', '').charAt(0)}</div>}
             <h3>{d.name}</h3>
             <p className="doc-spec">{d.speciality} · ★ {d.rating}</p>
             <p className="doc-hosp">{d.hospital}</p>
