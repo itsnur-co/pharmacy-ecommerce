@@ -220,27 +220,85 @@ export function Faq() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="foot-grid">
+      <div className="foot-top">
         <div>
           <p className="logo">Medi<span>Store</span></p>
-          <p>Your trusted online pharmacy. Genuine medicines, licensed pharmacists, delivered to your door.</p>
+          <p className="foot-tag">The primary healthcare platform for Bangladesh</p>
         </div>
-        <div>
-          <h4>Shop</h4>
-          <p>Medicine</p><p>Vitamins & Supplements</p><p>Health Devices</p><p>Baby Care</p>
-        </div>
-        <div>
-          <h4>Services</h4>
-          <p>Upload Prescription</p><p>Doctor Consultation</p><p>Lab Tests</p><p>Wellness Packages</p>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <p>Hotline: 09610 000000</p>
-          <p>WhatsApp: +880 1XXX-XXXXXX</p>
-          <p>Dhanmondi, Dhaka-1205, Bangladesh</p>
+        <div className="value-props">
+          <div className="value-prop"><span className="vp-icon">✓</span><div><strong>100% Authentic</strong><small>DGDA verified sources</small></div></div>
+          <div className="value-prop"><span className="vp-icon">♥</span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
+          <div className="value-prop"><span className="vp-icon">⚡</span><div><strong>Tech driven</strong><small>Fast, tracked delivery</small></div></div>
         </div>
       </div>
-      <p className="foot-note">Pharmacy E-Commerce Demo · Built with React.js · Design and code are an original redesign for demo purposes</p>
+      <div className="foot-grid four">
+        <div>
+          <h4>Quick Links</h4>
+          <p>About Us</p><p>Careers</p><p>Privacy Policy</p><p>Terms and Conditions</p><p>Return and Refund Policy</p>
+        </div>
+        <div>
+          <h4>Our Services</h4>
+          <p>Online Doctor Consultation</p><p>Lab Test — Home Sample Collection</p><p>Doorstep Medicine Delivery</p><p>Healthcare and Beauty Products</p>
+        </div>
+        <div>
+          <h4>Useful Links</h4>
+          <p>Blog</p><p>FAQ</p><p>My Account</p><p>Register Your Pharmacy</p>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <p>Hotline: 09638-123456</p>
+          <p>WhatsApp: +880 1700-000000</p>
+          <p>House 12, Road 5, Dhanmondi,<br />Dhaka-1205, Bangladesh</p>
+        </div>
+      </div>
+      <div className="partner-row">
+        <div className="partner-block">
+          <h4>Online Payment Partners</h4>
+          <p className="partner-note">Verified by SSLCommerz</p>
+          <div className="pay-tiles">
+            <span className="tile bkash">bKash</span>
+            <span className="tile nagad">Nagad</span>
+            <span className="tile rocket">Rocket</span>
+            <span className="tile upay">Upay</span>
+            <span className="tile">VISA</span>
+            <span className="tile">Mastercard</span>
+            <span className="tile">AMEX</span>
+          </div>
+        </div>
+        <div className="partner-block">
+          <h4>Delivery Partners</h4>
+          <p className="partner-note">Nationwide coverage</p>
+          <div className="pay-tiles">
+            <span className="tile">Pathao</span>
+            <span className="tile">REDX</span>
+            <span className="tile">Steadfast</span>
+            <span className="tile">Paperfly</span>
+          </div>
+        </div>
+      </div>
+      <div className="foot-apps">
+        <div>
+          <h4>Download Our App</h4>
+          <div className="app-btns">
+            <button>Google Play</button>
+            <button>App Store</button>
+          </div>
+        </div>
+        <div>
+          <h4>Connect in Social</h4>
+          <div className="social-row">
+            <span className="social-dot">f</span>
+            <span className="social-dot">▶</span>
+            <span className="social-dot">◎</span>
+            <span className="social-dot">in</span>
+          </div>
+        </div>
+        <div className="foot-legal">
+          <p>Trade License Number: TRAD/DNCC/012345/2026</p>
+          <p>DBID: 123456789</p>
+        </div>
+      </div>
+      <p className="foot-note center">© 2026 MediStore. All rights reserved. · Pharmacy e-commerce demo, built with React</p>
     </footer>
   )
 }
