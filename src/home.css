@@ -1,11 +1,11 @@
 /* Homepage v4 — structure inspired by Arogga + LifePlus, original design */
-.catnav { display: flex; gap: 8px; padding: 12px 24px; max-width: 1200px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+.catnav { display: flex; gap: 8px; padding: 12px 24px; max-width: 1440px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
 .catnav::-webkit-scrollbar { display: none; }
 .catnav button { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: var(--ink); }
 .catnav button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-.hero-slider { max-width: 1200px; margin: 10px auto 0; padding: 0 24px; }
-.hero-slide { position: relative; border-radius: 20px; overflow: hidden; min-height: 340px; display: flex; align-items: center; background: var(--accent-soft); }
+.hero-slider { width: 100%; margin: 10px 0 0; padding: 0; }
+.hero-slide { position: relative; border-radius: 0; overflow: hidden; min-height: 490px; display: flex; align-items: center; background: var(--accent-soft); }
 .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 42%, rgba(255,255,255,0) 68%); }
 .hero-shade.dark { background: linear-gradient(90deg, rgba(9,43,34,0.88) 0%, rgba(9,43,34,0.65) 46%, rgba(9,43,34,0) 72%); }
@@ -27,7 +27,7 @@
 .hero-arrow.left { left: 14px; }
 .hero-arrow.right { right: 14px; }
 
-.stat-chips { display: flex; gap: 12px; flex-wrap: wrap; max-width: 1200px; margin: 22px auto 0; padding: 0 24px; }
+.stat-chips { display: flex; gap: 12px; flex-wrap: wrap; max-width: 1440px; margin: 22px auto 0; padding: 0 24px; }
 .stat-chip { flex: 1; min-width: 180px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; display: flex; flex-direction: column; }
 .stat-chip strong { font-size: 21px; color: var(--ink); letter-spacing: -0.02em; }
 .stat-chip span { font-size: 13px; color: var(--muted); }
@@ -46,7 +46,7 @@
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .see-all { background: none; border: none; color: var(--accent); font-weight: 600; font-size: 14px; padding: 0; white-space: nowrap; }
 
-.promo-banner { max-width: 1200px; margin: 48px auto 8px; width: calc(100% - 48px); position: relative; border-radius: 20px; overflow: hidden; min-height: 250px; display: flex; align-items: center; }
+.promo-banner { max-width: 1440px; margin: 48px auto 8px; width: calc(100% - 48px); position: relative; border-radius: 20px; overflow: hidden; min-height: 250px; display: flex; align-items: center; }
 .promo-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .promo-copy { position: relative; z-index: 2; padding: 38px 44px; max-width: 520px; }
 .promo-copy .kicker { color: #7fe3c3; }
@@ -71,7 +71,7 @@
 @media (max-width: 860px) {
   .hero-copy { padding: 28px; }
   .hero-copy h2 { font-size: 29px; }
-  .hero-slide { min-height: 300px; }
+  .hero-slide { min-height: 380px; }
   .hero-shade { background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.75) 60%, rgba(255,255,255,0.15) 100%); }
   .hero-shade.dark { background: linear-gradient(90deg, rgba(9,43,34,0.9) 0%, rgba(9,43,34,0.7) 60%, rgba(9,43,34,0.2) 100%); }
   .promo-copy { padding: 28px; }
