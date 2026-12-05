@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNav } from '../context/NavContext'
 import { HeartIcon, Stars, BoxIcon } from '../components/icons'
-import { bdt } from '../lib/format'
+import Price from '../components/Price'
 import { products, categories } from '../data/products'
 
 const DESCRIPTIONS = {
@@ -18,7 +18,7 @@ const DESCRIPTIONS = {
 }
 
 export default function ProductPage({ product }) {
-  const { add, setQty, items } = useCart()
+  const { add, setQty, items, fly } = useCart()
   const { toggle, has } = useWishlist()
   const { go } = useNav()
   const [qty, setLocalQty] = useState(1)
@@ -64,8 +64,8 @@ export default function ProductPage({ product }) {
             <p className="stock-row"><BoxIcon /> Stock: Available</p>
 
             <div className="pd-price">
-              <span className="pd-amount">{bdt(product.price)}</span>
-              {product.oldPrice > product.price && <><span className="old">{bdt(product.oldPrice)}</span><span className="off-ribbon">{Math.round((1 - product.price / product.oldPrice) * 100)}% OFF</span></>}
+              <span className="pd-amount"><Price value={product.price} /></span>
+              {product.oldPrice > product.price && <><span className="old"><Price value={product.oldPrice} /></span><span className="off-ribbon">{Math.round((1 - product.price / product.oldPrice) * 100)}% OFF</span></>}
               {discount > 0 && <span className="save">Save {discount}%</span>}
             </div>
 
@@ -79,7 +79,7 @@ export default function ProductPage({ product }) {
                 <span>{qty}</span>
                 <button onClick={() => setLocalQty(qty + 1)}>+</button>
               </div>
-              <button className="add-btn grow" onClick={addMany}>Add to Cart</button>
+              <button className="add-btn grow" onClick={(e) => { const img = document.querySelector('.pd-visual img'); if (img) fly(img.src, img.getBoundingClientRect()); addMany() }}>Add to Cart</button>
               <button className="buy-btn" onClick={() => { addMany(); go('checkout') }}>Buy Now</button>
             </div>
 
