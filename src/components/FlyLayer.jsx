@@ -14,10 +14,10 @@ function FlyItem({ flight, done }) {
     const anim = el.animate(
       [
         { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${dx * 0.55}px), calc(-50% + ${dy - 90}px)) scale(0.55)`, opacity: 1, offset: 0.55 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.08)`, opacity: 0.4 },
+        { transform: `translate(calc(-50% + ${dx * 0.55}px), calc(-50% + ${dy - 110}px)) scale(0.6)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.12)`, opacity: 0.55 },
       ],
-      { duration: 750, easing: 'cubic-bezier(0.3, 0.6, 0.4, 1)' }
+      { duration: 950, easing: 'cubic-bezier(0.3, 0.6, 0.4, 1)' }
     )
     anim.onfinish = () => {
       target.classList.remove('cart-pop')
