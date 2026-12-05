@@ -388,3 +388,6 @@ svg { flex: none; }
 .search-none { padding: 16px; color: var(--muted); font-size: 14px; }
 .search-all { width: 100%; padding: 12px; text-align: center; color: var(--accent); font-weight: 600; font-size: 14px; background: var(--accent-soft); }
 .search-all:hover { background: #e3efe9; }
+
+.app-btns button.store-badge { background: #101613; color: #fff; border-color: #101613; }
+.app-btns button.store-badge:hover { background: #1d2621; }
