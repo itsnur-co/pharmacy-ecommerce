@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { XIcon } from './icons'
 
 export default function UploadPrescription({ open, onClose }) {
   const [fileName, setFileName] = useState('')
@@ -11,7 +12,7 @@ export default function UploadPrescription({ open, onClose }) {
       <div className="modal">
         <div className="drawer-head">
           <h2>Upload Prescription</h2>
-          <button onClick={onClose}>✕</button>
+          <button onClick={onClose} aria-label="Close"><XIcon /></button>
         </div>
         {sent ? (
           <div className="success">
