@@ -8,6 +8,8 @@ import ProductPage from './pages/ProductPage'
 import CheckoutPage from './pages/CheckoutPage'
 import WishlistPage from './pages/WishlistPage'
 import { LoginPage, RegisterPage } from './pages/AuthPages'
+import TrackPage from './pages/TrackPage'
+import FlyLayer from './components/FlyLayer'
 
 export default function App() {
   const [route, setRoute] = useState({ name: 'home' })
@@ -26,6 +28,8 @@ export default function App() {
             {route.name === 'product' && <ProductPage product={route.product} />}
             {route.name === 'checkout' && <CheckoutPage />}
             {route.name === 'wishlist' && <WishlistPage />}
+            {route.name === 'track' && <TrackPage />}
+            <FlyLayer />
             {route.name === 'login' && <LoginPage />}
             {route.name === 'register' && <RegisterPage />}
           </CartProvider>
