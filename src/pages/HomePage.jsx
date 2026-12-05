@@ -6,6 +6,17 @@ import UploadPrescription from '../components/UploadPrescription'
 import SalePopup from '../components/SalePopup'
 import { ServiceCards, ConcernTiles, Steps, Collections, WhyUs, Doctors, LabTests, AppBanner, Faq, Footer, Brands } from '../components/Sections'
 import { categories, products, productConcerns } from '../data/products'
+import { PillIcon, GridIcon, LeafIcon, DropletIcon, BottleIcon, PulseIcon, AidIcon } from '../components/icons'
+
+const CAT_ICONS = {
+  all: GridIcon,
+  medicine: PillIcon,
+  vitamins: LeafIcon,
+  'personal-care': DropletIcon,
+  'baby-care': BottleIcon,
+  devices: PulseIcon,
+  'first-aid': AidIcon,
+}
 import '../home.css'
 
 const CAT_IMAGES = {
@@ -65,11 +76,15 @@ export default function HomePage() {
       <Header query={query} setQuery={setQuery} onCartOpen={() => setCartOpen(true)} onUpload={() => setUploadOpen(true)} />
 
       <nav className="catnav">
-        {categories.map((c) => (
-          <button key={c.id} className={category === c.id ? 'active' : ''} onClick={() => pickCategory(c.id)}>
-            {c.name}
-          </button>
-        ))}
+        {categories.map((c) => {
+          const Icon = CAT_ICONS[c.id]
+          return (
+            <button key={c.id} className={category === c.id ? 'active' : ''} onClick={() => pickCategory(c.id)}>
+              {Icon && <Icon size={16} />}
+              {c.name}
+            </button>
+          )
+        })}
       </nav>
 
       <section className="hero-slider">
@@ -134,18 +149,22 @@ export default function HomePage() {
       </section>
 
       <Brands onBrand={pickBrand} />
-      
+
       <section className="section" id="shop">
         <p className="kicker">The pharmacy</p>
         <div className="section-head">
           <h2 className="section-title">From the pharmacy</h2>
         </div>
         <nav className="cats inline">
-          {categories.map((c) => (
-            <button key={c.id} className={category === c.id ? 'active' : ''} onClick={() => setCategory(c.id)}>
-              {c.name}
-            </button>
-          ))}
+          {categories.map((c) => {
+            const Icon = CAT_ICONS[c.id]
+            return (
+              <button key={c.id} className={category === c.id ? 'active' : ''} onClick={() => setCategory(c.id)}>
+                {Icon && <Icon size={16} />}
+                {c.name}
+              </button>
+            )
+          })}
         </nav>
         <main className="grid tight">
           {visible.map((p) => (
