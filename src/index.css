@@ -331,3 +331,30 @@ svg { flex: none; }
 .pd-rating .rate-link { color: var(--accent); font-weight: 500; }
 .stock-row { display: flex; align-items: center; gap: 7px; color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 12px; }
 .off-ribbon { background: #e5457b; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px; }
+
+/* ---------- Taka icon, fly-to-cart, track order ---------- */
+.price-wrap { display: inline-flex; align-items: center; gap: 0.5px; white-space: nowrap; }
+.taka-icon { display: block; }
+.fly-img { position: fixed; z-index: 300; width: 84px; height: 84px; object-fit: cover; border-radius: 14px; pointer-events: none; box-shadow: 0 14px 34px rgba(16, 24, 20, 0.3); }
+@keyframes cartPop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.cart-pop { animation: cartPop 0.35s ease; }
+.cart-pop .icon-badge { background: var(--accent); }
+.track-sub { margin-bottom: 18px; }
+.track-form { display: grid; gap: 12px; max-width: 440px; }
+.track-result { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; max-width: 560px; }
+.track-head { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.track-ic { width: 46px; height: 46px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.track-head strong { font-size: 17px; color: var(--ink); }
+.track-badge { margin-left: auto; background: var(--amber-soft); color: #8a5a00; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.timeline { margin-top: 20px; display: flex; flex-direction: column; }
+.tl-row { display: flex; gap: 14px; position: relative; padding-bottom: 24px; }
+.tl-row::before { content: ''; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.tl-row:last-child { padding-bottom: 4px; }
+.tl-row:last-child::before { display: none; }
+.tl-row.done::before { background: var(--accent); }
+.tl-dot { width: 32px; height: 32px; border-radius: 999px; background: var(--soft); color: var(--muted); display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); z-index: 1; }
+.tl-row.done .tl-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tl-row.current .tl-dot { background: var(--amber-soft); border-color: var(--amber); color: #8a5a00; }
+.tl-text strong { font-size: 15px; color: var(--ink); display: block; }
+.tl-row:not(.done):not(.current) .tl-text strong { color: var(--muted); }
+.tl-text p { color: var(--body); font-size: 13.5px; margin-top: 2px; }
