@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
-import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, ShieldIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon } from './icons'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, ShieldIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon } from './icons'
 import Price from './Price'
 
 export function TopBar() {
@@ -192,8 +192,8 @@ export function AppBanner() {
         <p>Search, upload prescriptions and track delivery from your phone.</p>
       </div>
       <div className="app-btns">
-        <button onClick={() => alert('Demo link — Google Play badge goes here.')}>Get it on Google Play</button>
-        <button onClick={() => alert('Demo link — App Store badge goes here.')}>Download on the App Store</button>
+        <button className="store-badge"><PlayIcon size={22} /><span><small>GET IT ON</small><strong>Google Play</strong></span></button>
+        <button className="store-badge"><AppleIcon size={24} /><span><small>Download on the</small><strong>App Store</strong></span></button>
       </div>
     </section>
   )
@@ -258,23 +258,21 @@ export function Footer() {
           <h4>Online Payment Partners</h4>
           <p className="partner-note">Verified by SSLCommerz</p>
           <div className="pay-tiles">
-            <span className="tile bkash">bKash</span>
-            <span className="tile nagad">Nagad</span>
-            <span className="tile rocket">Rocket</span>
-            <span className="tile upay">Upay</span>
-            <span className="tile">VISA</span>
-            <span className="tile">Mastercard</span>
-            <span className="tile">AMEX</span>
+            <span className="logo-tile"><img src="/logos/bkash.png" alt="bKash" /></span>
+            <span className="logo-tile"><img src="/logos/nagad.png" alt="Nagad" /></span>
+            <span className="logo-tile"><img src="/logos/roket.webp" alt="Rocket" /></span>
+            <span className="logo-tile"><img src="/logos/upay.webp" alt="Upay" /></span>
+            <span className="logo-tile"><img src="/logos/visa.webp" alt="VISA" /></span>
+            <span className="logo-tile"><img src="/logos/mastercard.webp" alt="Mastercard" /></span>
           </div>
         </div>
         <div className="partner-block">
           <h4>Delivery Partners</h4>
           <p className="partner-note">Nationwide coverage</p>
           <div className="pay-tiles">
-            <span className="tile">Pathao</span>
-            <span className="tile">REDX</span>
-            <span className="tile">Steadfast</span>
-            <span className="tile">Paperfly</span>
+            <span className="logo-tile"><img src="/logos/pathao.png" alt="Pathao" /></span>
+            <span className="logo-tile"><img src="/logos/redx.png" alt="REDX" /></span>
+            <span className="logo-tile"><img src="/logos/steadfast.png" alt="Steadfast" /></span>
           </div>
         </div>
       </div>
@@ -282,17 +280,17 @@ export function Footer() {
         <div>
           <h4>Download Our App</h4>
           <div className="app-btns">
-            <button>Google Play</button>
-            <button>App Store</button>
+            <button className="store-badge"><PlayIcon size={22} /><span><small>GET IT ON</small><strong>Google Play</strong></span></button>
+            <button className="store-badge"><AppleIcon size={24} /><span><small>Download on the</small><strong>App Store</strong></span></button>
           </div>
         </div>
         <div>
           <h4>Connect in Social</h4>
           <div className="social-row">
-            <span className="social-dot"><FacebookIcon /></span>
-            <span className="social-dot"><YoutubeIcon /></span>
-            <span className="social-dot"><InstagramIcon /></span>
-            <span className="social-dot"><LinkedinIcon /></span>
+            <span className="social-dot fb"><FacebookIcon /></span>
+            <span className="social-dot yt"><YoutubeIcon /></span>
+            <span className="social-dot ig"><InstagramIcon /></span>
+            <span className="social-dot li"><LinkedinIcon /></span>
           </div>
         </div>
         <div className="foot-legal">
