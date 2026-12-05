@@ -289,3 +289,45 @@ img { display: block; max-width: 100%; }
 .foot-legal p { font-size: 13px; color: var(--muted); }
 .foot-note.center { text-align: center; max-width: 1440px; }
 @media (max-width: 860px) { .partner-row { grid-template-columns: 1fr; } .foot-legal { margin-left: 0; } }
+/* ---------- Pixel-perfection pass (icons, type, alignment) ---------- */
+svg { flex: none; }
+.wish-btn svg { display: block; }
+.rating { display: inline-flex; align-items: center; gap: 4px; }
+.rating svg { color: var(--amber); }
+.rate-inline { display: inline-flex; align-items: center; gap: 3px; color: var(--amber); font-weight: 600; }
+.card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 43px; line-height: 1.35; }
+.price, .pd-amount, .total-row strong, .sum-row span:last-child, .radio-fee { font-variant-numeric: tabular-nums; }
+.off-chip { color: var(--accent); font-size: 12.5px; font-weight: 700; background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+.service-icon svg { display: block; }
+.vp-icon svg { display: block; }
+.social-dot svg { display: block; }
+.drawer-head button, .modal .drawer-head button { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; }
+.drawer-head button:hover { background: var(--soft); color: var(--ink); }
+.popup-close { display: flex; align-items: center; justify-content: center; }
+.check-circle svg { display: block; }
+.card-img img { aspect-ratio: 4 / 3; }
+.doc-spec { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+/* ---------- Arogga-pattern card polish ---------- */
+.ribbon { position: absolute; top: 0; left: 10px; z-index: 2; width: 36px; padding: 5px 0 7px; background: #2f6fb2; color: #fff; display: flex; flex-direction: column; align-items: center; line-height: 1.1; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+.ribbon strong { font-size: 11.5px; font-weight: 800; }
+.ribbon small { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; }
+.delivery-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; background: #f0f1f0; border-radius: 6px; padding: 3px 8px 3px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); margin-bottom: 2px; }
+.rocket-dot { width: 17px; height: 17px; border-radius: 999px; background: var(--ink); color: #ffb020; display: flex; align-items: center; justify-content: center; }
+.card-name { font-size: 15px; font-weight: 500; }
+.card-body { padding: 12px 14px 14px; gap: 4px; }
+.stars-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.stars { display: inline-flex; gap: 1.5px; }
+.star { color: #dfe4e1; display: inline-flex; }
+.star.on { color: #f5a623; }
+.rev-count { color: var(--muted); font-size: 12.5px; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 10px; }
+.price-block { display: flex; flex-direction: column; line-height: 1.25; }
+.price-block .old { font-size: 13px; }
+.price-block .price { font-size: 17.5px; }
+.add-btn-card { padding: 9px 20px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; }
+.add-btn-card:hover { background: var(--accent); color: #fff; }
+.pd-rating { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; color: var(--ink); }
+.pd-rating .rate-link { color: var(--accent); font-weight: 500; }
+.stock-row { display: flex; align-items: center; gap: 7px; color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 12px; }
+.off-ribbon { background: #e5457b; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px; }
