@@ -74,3 +74,23 @@ export const AppleIcon = ({ size = 22 }) => (
 export const PlayIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D2FF" d="M4.5 2.8c-.3.3-.5.7-.5 1.2v16c0 .5.2.9.5 1.2l9.7-9.2-9.7-9.2z"/><path fill="#00F076" d="M4.5 2.8l9.7 9.2 3.2-3.7L6.2 2.7c-.7-.3-1.4-.2-1.7.1z"/><path fill="#FFCE00" d="M17.4 8.3 14.2 12l3.2 3.7 3.9-2.2c1.1-.6 1.1-1.6 0-2.2l-3.9-3z"/><path fill="#FF3A44" d="M4.5 21.2c.3.3 1 .4 1.7.1l11.2-5.6-3.2-3.7-9.7 9.2z"/></svg>
 )
+
+
+export const GridIcon = ({ size = 16 }) => (
+  <S size={size}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></S>
+)
+export const LeafIcon = ({ size = 16 }) => (
+  <S size={size}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></S>
+)
+export const DropletIcon = ({ size = 16 }) => (
+  <S size={size}><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></S>
+)
+export const BottleIcon = ({ size = 16 }) => (
+  <S size={size}><path d="M10 2.5h4" /><path d="M10.5 2.5c0 1.5.7 2 1.5 2s1.5-.5 1.5-2" /><path d="M9 4.5h6V8l.8 2v10a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-2-2V10L9 8z" /><path d="M8.4 14h7.2" /></S>
+)
+export const PulseIcon = ({ size = 16 }) => (
+  <S size={size}><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></S>
+)
+export const AidIcon = ({ size = 16 }) => (
+  <S size={size}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8" /><path d="M8 12h8" /></S>
+)
