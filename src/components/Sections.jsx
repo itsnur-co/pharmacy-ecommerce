@@ -303,16 +303,16 @@ export function Footer() {
   )
 }
 const BRANDS = [
-  { name: 'Square', key: 'Square', desc: 'Pharmaceuticals · Bangladesh', mono: 'Sq' },
-  { name: 'Beximco', key: 'Beximco', desc: 'Pharmaceuticals · Bangladesh', mono: 'Bx' },
-  { name: 'Renata', key: 'Renata', desc: 'Pharmaceuticals · Bangladesh', mono: 'Re' },
-  { name: 'Omron', key: 'Omron', desc: 'Healthcare devices · Japan', mono: 'Om' },
-  { name: 'CeraVe', key: 'CeraVe', desc: 'Skincare · USA', mono: 'Ce' },
-  { name: 'Huggies', key: 'Huggies', desc: 'Baby care · USA', mono: 'Hu' },
-  { name: 'Nature Made', key: 'Nature Made', desc: 'Vitamins · USA', mono: 'Na' },
-  { name: 'HealthAid', key: 'HealthAid', desc: 'Supplements · UK', mono: 'He' },
-  { name: 'Sepnil', key: 'Sepnil', desc: 'Hygiene care · Bangladesh', mono: 'Se' },
-  { name: 'MediKit', key: 'MediKit', desc: 'First aid essentials', mono: 'Me' },
+  { name: 'Square', key: 'Square', logo: 'square.png', desc: 'Pharmaceuticals · Bangladesh', mono: 'Sq' },
+  { name: 'Beximco', key: 'Beximco', logo: 'beximco.png', desc: 'Pharmaceuticals · Bangladesh', mono: 'Bx' },
+  { name: 'Renata', key: 'Renata', logo: 'renata.png', desc: 'Pharmaceuticals · Bangladesh', mono: 'Re' },
+  { name: 'Omron', key: 'Omron', logo: 'omron.png', desc: 'Healthcare devices · Japan', mono: 'Om' },
+  { name: 'CeraVe', key: 'CeraVe', logo: 'cerave.png', desc: 'Skincare · USA', mono: 'Ce' },
+  { name: 'Huggies', key: 'Huggies', logo: 'huggies.png', desc: 'Baby care · USA', mono: 'Hu' },
+  { name: 'Nature Made', key: 'Nature Made', logo: 'naturemade.png', desc: 'Vitamins · USA', mono: 'Na' },
+  { name: 'HealthAid', key: 'HealthAid', logo: 'healthaid.png', desc: 'Supplements · UK', mono: 'He' },
+  { name: 'Sepnil', key: 'Sepnil', logo: 'sepnil.png', desc: 'Hygiene care · Bangladesh', mono: 'Se' },
+  { name: 'MediKit', key: 'MediKit', logo: 'medikit.png', desc: 'First aid essentials', mono: 'Me' },
 ]
 
 export function Brands({ onBrand }) {
@@ -326,11 +326,8 @@ export function Brands({ onBrand }) {
       <div className="brand-grid">
         {BRANDS.map((b) => (
           <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
-            <span className="brand-mono">{b.mono}</span>
-            <span className="brand-meta">
-              <strong>{b.name}</strong>
-              <span>{b.desc}</span>
-            </span>
+            <img className="brand-logo" src={'/logos/brands/' + b.logo} alt={b.name} loading="lazy" />
+            <span className="brand-desc">{b.desc}</span>
           </button>
         ))}
       </div>
