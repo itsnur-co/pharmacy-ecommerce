@@ -19,7 +19,10 @@ const SearchIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
 )
 
-export default function Header({ query, setQuery, onCartOpen, onUpload }) {
+const TruckIcon = () => (
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 5h12v11H2v11H2z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>)
+  )
+  export default function Header({ query, setQuery, onCartOpen, onUpload }) {
   const { count } = useCart()
   const { ids } = useWishlist()
   const { user, logout } = useAuth()
@@ -34,6 +37,9 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
       </div>
       <div className="header-actions">
         <button className="upload-btn" onClick={onUpload}><RxIcon /> Upload Prescription</button>
+        <button className="icon-btn" onClick={() => go('track')} aria-label="Track Order" title="Track Order">
+          <TruckIcon />
+    </button>
         <button className="icon-btn" onClick={() => go('wishlist')} aria-label="Wishlist" title="Wishlist">
           <HeartIcon />
           {ids.length > 0 && <span className="icon-badge">{ids.length}</span>}
@@ -48,7 +54,7 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
             <UserIcon />
           </button>
         )}
-        <button className="icon-btn" onClick={onCartOpen} aria-label="Cart" title="Cart">
+        <button className="icon-btn" data-cart-anchor onClick={onCartOpen} aria-label="Cart" title="Cart">
           <CartIcon />
           {count > 0 && <span className="icon-badge">{count}</span>}
         </button>
