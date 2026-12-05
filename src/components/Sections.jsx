@@ -302,3 +302,38 @@ export function Footer() {
     </footer>
   )
 }
+const BRANDS = [
+  { name: 'Square', key: 'Square', desc: 'Pharmaceuticals · Bangladesh', mono: 'Sq' },
+  { name: 'Beximco', key: 'Beximco', desc: 'Pharmaceuticals · Bangladesh', mono: 'Bx' },
+  { name: 'Renata', key: 'Renata', desc: 'Pharmaceuticals · Bangladesh', mono: 'Re' },
+  { name: 'Omron', key: 'Omron', desc: 'Healthcare devices · Japan', mono: 'Om' },
+  { name: 'CeraVe', key: 'CeraVe', desc: 'Skincare · USA', mono: 'Ce' },
+  { name: 'Huggies', key: 'Huggies', desc: 'Baby care · USA', mono: 'Hu' },
+  { name: 'Nature Made', key: 'Nature Made', desc: 'Vitamins · USA', mono: 'Na' },
+  { name: 'HealthAid', key: 'HealthAid', desc: 'Supplements · UK', mono: 'He' },
+  { name: 'Sepnil', key: 'Sepnil', desc: 'Hygiene care · Bangladesh', mono: 'Se' },
+  { name: 'MediKit', key: 'MediKit', desc: 'First aid essentials', mono: 'Me' },
+]
+
+export function Brands({ onBrand }) {
+  return (
+    <section className="section">
+      <p className="kicker">Shop by brand</p>
+      <div className="section-head">
+        <h2 className="section-title">Trusted brands</h2>
+      </div>
+      <p className="brands-sub">Every product is sourced from verified manufacturers and checked by our pharmacists. Tap a brand to see its products.</p>
+      <div className="brand-grid">
+        {BRANDS.map((b) => (
+          <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
+            <span className="brand-mono">{b.mono}</span>
+            <span className="brand-meta">
+              <strong>{b.name}</strong>
+              <span>{b.desc}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
