@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard'
 import CartDrawer from '../components/CartDrawer'
 import UploadPrescription from '../components/UploadPrescription'
 import SalePopup from '../components/SalePopup'
-import { ServiceCards, ConcernTiles, Steps, Collections, WhyUs, Doctors, LabTests, AppBanner, Faq, Footer } from '../components/Sections'
+import { ServiceCards, ConcernTiles, Steps, Collections, WhyUs, Doctors, LabTests, AppBanner, Faq, Footer, Brands } from '../components/Sections'
 import { categories, products, productConcerns } from '../data/products'
 import '../home.css'
 
@@ -50,6 +50,7 @@ export default function HomePage() {
   const topPicks = useMemo(() => products.filter((p) => p.rating >= 4.7), [])
   const scrollToShop = () => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
   const pickCategory = (id) => { setCategory(id); scrollToShop() }
+  const pickBrand = (key) => { setCategory('all'); setConcern(null); setQuery(key); scrollToShop() }
 
   const slideAction = (cta) => {
     if (cta === 'upload') setUploadOpen(true)
@@ -132,6 +133,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Brands onBrand={pickBrand} />
+      
       <section className="section" id="shop">
         <p className="kicker">The pharmacy</p>
         <div className="section-head">
