@@ -1,4 +1,6 @@
 import { useCart } from '../context/CartContext'
+import { XIcon } from './icons'
+import { bdt } from '../lib/format'
 import { useNav } from '../context/NavContext'
 
 export default function CartDrawer({ open, onClose }) {
@@ -11,14 +13,14 @@ export default function CartDrawer({ open, onClose }) {
       <aside className="drawer">
         <div className="drawer-head">
           <h2>Your Cart</h2>
-          <button onClick={onClose}>✕</button>
+          <button onClick={onClose} aria-label="Close"><XIcon /></button>
         </div>
         {items.length === 0 && <p className="empty">Your cart is empty.</p>}
         {items.map(({ product, qty }) => (
           <div className="cart-row" key={product.id}>
             <div>
               <p className="cart-name">{product.name}</p>
-              <p className="cart-unit">৳{product.price} · {product.unit}</p>
+              <p className="cart-unit">{bdt(product.price)} · {product.unit}</p>
             </div>
             <div className="qty">
               <button onClick={() => setQty(product.id, qty - 1)}>-</button>
@@ -30,7 +32,7 @@ export default function CartDrawer({ open, onClose }) {
         ))}
         {items.length > 0 && (
           <>
-            <div className="total-row"><span>Total</span><strong>৳{total}</strong></div>
+            <div className="total-row"><span>Total</span><strong>{bdt(total)}</strong></div>
             <button className="checkout-btn" onClick={() => { onClose(); go('checkout') }}>
               Proceed to Checkout
             </button>
