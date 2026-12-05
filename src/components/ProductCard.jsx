@@ -2,10 +2,10 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNav } from '../context/NavContext'
 import { HeartIcon, RocketIcon, Stars } from './icons'
-import { bdt } from '../lib/format'
+import Price from './Price'
 
 export default function ProductCard({ product }) {
-  const { add } = useCart()
+  const { add, fly } = useCart()
   const { toggle, has } = useWishlist()
   const { go } = useNav()
   const wished = has(product.id)
@@ -35,10 +35,10 @@ export default function ProductCard({ product }) {
         <p className="stars-row"><Stars rating={product.rating} /><span className="rev-count">({product.reviews || 0})</span></p>
         <div className="card-foot">
           <div className="price-block">
-            {pct > 0 && <span className="old">{bdt(product.oldPrice)}</span>}
-            <span className="price">{bdt(product.price)}</span>
+            {pct > 0 && <span className="old"><Price value={product.oldPrice} /></span>}
+            <span className="price"><Price value={product.price} /></span>
           </div>
-          <button className="add-btn-card" onClick={() => add(product)}>ADD</button>
+          <button className="add-btn-card" onClick={(e) => { const img = e.currentTarget.closest('.card')?.querySelector('.card-img img'); if (img) fly(img.src, img.getBoundingClientRect()); add(product) }}>ADD</button>
         </div>
       </div>
     </div>
