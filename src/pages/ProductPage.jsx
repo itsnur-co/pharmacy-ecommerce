@@ -4,6 +4,8 @@ import ProductCard from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNav } from '../context/NavContext'
+import { HeartIcon, Stars, BoxIcon } from '../components/icons'
+import { bdt } from '../lib/format'
 import { products, categories } from '../data/products'
 
 const DESCRIPTIONS = {
@@ -50,7 +52,7 @@ export default function ProductPage({ product }) {
             {product.img ? <img src={product.img} alt={product.name} /> : <span>{product.name.charAt(0)}</span>}
             {product.tag && <span className="tag">{product.tag}</span>}
             <button className={wished ? 'wish-btn active big' : 'wish-btn big'} onClick={() => toggle(product.id)}>
-              {wished ? '♥' : '♡'}
+              <HeartIcon filled={wished} />
             </button>
           </div>
 
@@ -58,11 +60,12 @@ export default function ProductPage({ product }) {
             <p className="brand">{product.brand}</p>
             <h1 className="pd-name">{product.name}</h1>
             <p className="pd-unit">{product.unit} · {catName}</p>
-            <p className="rating">★ {product.rating} <span className="muted">· verified reviews</span></p>
+            <p className="pd-rating"><strong>{product.rating}/5</strong><Stars rating={product.rating} size={15} /><span className="rate-link">({product.reviews || 0} Ratings)</span></p>
+            <p className="stock-row"><BoxIcon /> Stock: Available</p>
 
             <div className="pd-price">
-              <span className="pd-amount">৳{product.price}</span>
-              {product.oldPrice > 0 && <span className="old">৳{product.oldPrice}</span>}
+              <span className="pd-amount">{bdt(product.price)}</span>
+              {product.oldPrice > product.price && <><span className="old">{bdt(product.oldPrice)}</span><span className="off-ribbon">{Math.round((1 - product.price / product.oldPrice) * 100)}% OFF</span></>}
               {discount > 0 && <span className="save">Save {discount}%</span>}
             </div>
 
