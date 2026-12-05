@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, ShieldIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon } from './icons'
+import { bdt } from '../lib/format'
 
 export function TopBar() {
   return (
@@ -19,7 +21,7 @@ export function ServiceCards({ onUpload }) {
       <div className="service-grid">
         {services.map((s) => (
           <button key={s.id} className="service-card" onClick={s.id === 'upload' ? onUpload : undefined}>
-            <span className="service-icon">{s.icon}</span>
+            <span className="service-icon">{{ pill: <PillIcon />, upload: <UploadIcon />, doctor: <DoctorIcon />, lab: <LabIcon /> }[s.icon]}</span>
             <span className="service-name">{s.title}</span>
             <span className="service-desc">{s.desc}</span>
           </button>
@@ -146,11 +148,11 @@ export function Doctors() {
           <div key={d.id} className="doc-card">
             {d.img ? <img className="doc-photo" src={d.img} alt={d.name} /> : <div className="doc-avatar">{d.name.replace('Dr. ', '').charAt(0)}</div>}
             <h3>{d.name}</h3>
-            <p className="doc-spec">{d.speciality} · ★ {d.rating}</p>
+            <p className="doc-spec">{d.speciality} · <span className="rate-inline"><StarIcon size={12} /> {d.rating}</span></p>
             <p className="doc-hosp">{d.hospital}</p>
             <p className="doc-mode">{d.mode}</p>
             <div className="doc-foot">
-              <span className="price">৳{d.fee}</span>
+              <span className="price">{bdt(d.fee)}</span>
               <button className="add-btn small" onClick={() => alert('Demo booking — connect the consultation flow here.')}>Book</button>
             </div>
           </div>
@@ -171,8 +173,8 @@ export function LabTests() {
             <h3>{t.name}</h3>
             <p className="lab-labs">Prices {t.labs} · home sample collection</p>
             <div className="price-row">
-              <span className="price">৳{t.price}</span>
-              <span className="old">৳{t.oldPrice}</span>
+              <span className="price">{bdt(t.price)}</span>
+              <span className="old">{bdt(t.oldPrice)}</span>
             </div>
             <button className="add-btn" onClick={() => alert('Demo — lab booking flow goes here.')}>Book Test</button>
           </div>
@@ -226,9 +228,9 @@ export function Footer() {
           <p className="foot-tag">The primary healthcare platform for Bangladesh</p>
         </div>
         <div className="value-props">
-          <div className="value-prop"><span className="vp-icon">✓</span><div><strong>100% Authentic</strong><small>DGDA verified sources</small></div></div>
-          <div className="value-prop"><span className="vp-icon">♥</span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
-          <div className="value-prop"><span className="vp-icon">⚡</span><div><strong>Tech driven</strong><small>Fast, tracked delivery</small></div></div>
+          <div className="value-prop"><span className="vp-icon"><ShieldIcon /></span><div><strong>100% Authentic</strong><small>DGDA verified sources</small></div></div>
+          <div className="value-prop"><span className="vp-icon"><HeartIcon size={19} /></span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
+          <div className="value-prop"><span className="vp-icon"><ZapIcon /></span><div><strong>Tech driven</strong><small>Fast, tracked delivery</small></div></div>
         </div>
       </div>
       <div className="foot-grid four">
@@ -287,10 +289,10 @@ export function Footer() {
         <div>
           <h4>Connect in Social</h4>
           <div className="social-row">
-            <span className="social-dot">f</span>
-            <span className="social-dot">▶</span>
-            <span className="social-dot">◎</span>
-            <span className="social-dot">in</span>
+            <span className="social-dot"><FacebookIcon /></span>
+            <span className="social-dot"><YoutubeIcon /></span>
+            <span className="social-dot"><InstagramIcon /></span>
+            <span className="social-dot"><LinkedinIcon /></span>
           </div>
         </div>
         <div className="foot-legal">
