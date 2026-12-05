@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard'
 import CartDrawer from '../components/CartDrawer'
 import UploadPrescription from '../components/UploadPrescription'
 import SalePopup from '../components/SalePopup'
-import { TopBar, ServiceCards, ConcernTiles, Steps, Collections, WhyUs, Doctors, LabTests, AppBanner, Faq, Footer } from '../components/Sections'
+import { ServiceCards, ConcernTiles, Steps, Collections, WhyUs, Doctors, LabTests, AppBanner, Faq, Footer } from '../components/Sections'
 import { categories, products, productConcerns } from '../data/products'
 import '../home.css'
 
@@ -61,7 +61,6 @@ export default function HomePage() {
 
   return (
     <div>
-      <TopBar />
       <Header query={query} setQuery={setQuery} onCartOpen={() => setCartOpen(true)} onUpload={() => setUploadOpen(true)} />
 
       <nav className="catnav">
