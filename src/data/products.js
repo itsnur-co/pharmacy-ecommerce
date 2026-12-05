@@ -10,7 +10,7 @@ export const categories = [
 ]
 
 export const products = [
-  { id: 1, img: '/images/p1.webp', name: 'Paracetamol 500mg', brand: 'Square', category: 'medicine', price: 60, oldPrice: 80, unit: '30 tablets', reviews: 412, rating: 4.8, rx: false, tag: 'Best Seller' },
+  { id: 1, img: '/images/p1.webp', name: 'Paracetamol 500mg', brand: 'Napa · Beximco', category: 'medicine', price: 60, oldPrice: 80, unit: '30 tablets', reviews: 412, rating: 4.8, rx: false, tag: 'Best Seller' },
   { id: 2, img: '/images/p2.webp', name: 'Vitamin C 1000mg', brand: 'Nature Made', category: 'vitamins', price: 850, oldPrice: 1050, unit: '20 effervescent tablets', reviews: 268, rating: 4.7, rx: false, tag: '' },
   { id: 3, img: '/images/p3.webp', name: 'Omeprazole 20mg', brand: 'Beximco', category: 'medicine', price: 140, oldPrice: 0, unit: '50 capsules', reviews: 187, rating: 4.6, rx: true, tag: '' },
   { id: 4, img: '/images/p4.webp', name: 'Digital Thermometer', brand: 'Omron', category: 'devices', price: 350, oldPrice: 450, unit: '1 piece', reviews: 521, rating: 4.9, rx: false, tag: 'Popular' },
