@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { XIcon } from './icons'
 
 function useCountdown() {
   const [left, setLeft] = useState('')
@@ -40,7 +41,7 @@ export default function SalePopup({ onShop }) {
     <div className="popup-wrap">
       <div className="popup-backdrop" onClick={close} />
       <div className="popup" role="dialog" aria-label="Sale announcement">
-        <button className="popup-close" onClick={close} aria-label="Close">✕</button>
+        <button className="popup-close" onClick={close} aria-label="Close"><XIcon size={15} /></button>
         <p className="popup-kicker">Limited time</p>
         <h2 className="popup-title">MEGA SALE</h2>
         <p className="popup-off">Up to <strong>30% OFF</strong></p>
