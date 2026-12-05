@@ -65,3 +65,6 @@ export const Stars = ({ rating = 0, size = 12 }) => (
     ))}
   </span>
 )
+export const TakaIcon = () => (
+  <svg className="taka-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><text x="12" y="18" textAnchor="middle" fontSize="18.5" fontWeight="700" fill="currentColor">৳</text></svg>
+)
