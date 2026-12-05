@@ -4,6 +4,14 @@ const CartContext = createContext(null)
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]) // [{ product, qty }]
+  const [flights, setFlights] = useState([])
+
+  const fly = (src, rect) => {
+    if (!src || !rect) return
+    const id = Date.now() + Math.random()
+    setFlights((f) => [...f, { id, src, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }])
+  }
+  const endFlight = (id) => setFlights((f) => f.filter((fl) => fl.id !== id))
 
   const add = (product) =>
     setItems((prev) => {
@@ -24,8 +32,8 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const count = items.reduce((s, i) => s + i.qty, 0)
     const total = items.reduce((s, i) => s + i.qty * i.product.price, 0)
-    return { items, add, remove, setQty, clear, count, total }
-  }, [items])
+    return { items, add, remove, setQty, clear, count, total, flights, fly, endFlight }
+  }, [items, flights])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
