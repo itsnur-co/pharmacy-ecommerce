@@ -391,3 +391,20 @@ svg { flex: none; }
 
 .app-btns button.store-badge { background: #101613; color: #fff; border-color: #101613; }
 .app-btns button.store-badge:hover { background: #1d2621; }
+
+
+/* ---------- Search bar fix + category icons ---------- */
+.header { flex-wrap: wrap; }
+.search-wrap { flex: 1 1 340px; max-width: 560px; height: 48px; display: flex; align-items: center; gap: 2px; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 0 5px 0 8px; position: relative; transition: border-color 0.15s, box-shadow 0.15s; }
+.search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.search-icon { position: static; width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--accent); pointer-events: none; }
+.search { flex: 1; min-width: 0; height: 100%; border: none; background: transparent; padding: 0 6px; font-size: 15px; color: var(--ink); outline: none; border-radius: 0; }
+.search::placeholder { color: var(--muted); }
+.search-clear { flex: none; align-self: center; }
+.search-go { flex: none; height: 38px; align-self: center; }
+@media (max-width: 860px) {
+  .search { display: block; }
+  .search-wrap { order: 3; flex: 1 1 100%; max-width: none; }
+}
+.catnav button, .cats button { display: inline-flex; align-items: center; gap: 7px; }
+.catnav button svg, .cats button svg { flex: none; }
