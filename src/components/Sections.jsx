@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, ShieldIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon } from './icons'
-import { bdt } from '../lib/format'
+import Price from './Price'
 
 export function TopBar() {
   return (
@@ -152,7 +152,7 @@ export function Doctors() {
             <p className="doc-hosp">{d.hospital}</p>
             <p className="doc-mode">{d.mode}</p>
             <div className="doc-foot">
-              <span className="price">{bdt(d.fee)}</span>
+              <span className="price"><Price value={d.fee} /></span>
               <button className="add-btn small" onClick={() => alert('Demo booking — connect the consultation flow here.')}>Book</button>
             </div>
           </div>
@@ -173,8 +173,8 @@ export function LabTests() {
             <h3>{t.name}</h3>
             <p className="lab-labs">Prices {t.labs} · home sample collection</p>
             <div className="price-row">
-              <span className="price">{bdt(t.price)}</span>
-              <span className="old">{bdt(t.oldPrice)}</span>
+              <span className="price"><Price value={t.price} /></span>
+              <span className="old"><Price value={t.oldPrice} /></span>
             </div>
             <button className="add-btn" onClick={() => alert('Demo — lab booking flow goes here.')}>Book Test</button>
           </div>
@@ -244,7 +244,7 @@ export function Footer() {
         </div>
         <div>
           <h4>Useful Links</h4>
-          <p>Blog</p><p>FAQ</p><p>My Account</p><p>Register Your Pharmacy</p>
+          <p>Blog</p><p>FAQ</p><p>My Account</p><p>Track Your Order</p><p>Register Your Pharmacy</p>
         </div>
         <div>
           <h4>Contact Info</h4>
