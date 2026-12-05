@@ -358,3 +358,33 @@ svg { flex: none; }
 .tl-text strong { font-size: 15px; color: var(--ink); display: block; }
 .tl-row:not(.done):not(.current) .tl-text strong { color: var(--muted); }
 .tl-text p { color: var(--body); font-size: 13.5px; margin-top: 2px; }
+/* ---------- Partner logos, store badges, social, search v2 ---------- */
+.logo-tile { background: #fff; border: 1px solid var(--line); border-radius: 8px; height: 42px; padding: 5px 12px; display: inline-flex; align-items: center; justify-content: center; }
+.logo-tile img { max-height: 28px; max-width: 92px; object-fit: contain; display: block; }
+.store-badge { display: inline-flex; align-items: center; gap: 10px; background: #101613; color: #fff; border: 1px solid #101613; border-radius: 10px; padding: 8px 16px 8px 12px; text-align: left; }
+.store-badge span { display: flex; flex-direction: column; line-height: 1.15; }
+.store-badge small { font-size: 9.5px; letter-spacing: 0.04em; opacity: 0.85; font-weight: 500; }
+.store-badge strong { font-size: 16.5px; font-weight: 600; }
+.store-badge:hover { background: #1d2621; }
+.social-dot.fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+.social-dot.yt { background: #ff0000; border-color: #ff0000; color: #fff; }
+.social-dot.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; color: #fff; }
+.social-dot.li { background: #0a66c2; border-color: #0a66c2; color: #fff; }
+.search-wrap { position: relative; height: 48px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; padding: 0 5px 0 16px; transition: border-color 0.15s, box-shadow 0.15s; }
+.search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.search-wrap .search { font-size: 15px; }
+.search-go { background: var(--accent); color: #fff; font-weight: 600; font-size: 14.5px; padding: 0 22px; height: 36px; border-radius: 999px; align-self: center; }
+.search-go:hover { background: var(--accent-dark); }
+.search-clear { align-self: center; width: 26px; height: 26px; border-radius: 999px; color: var(--muted); font-size: 17px; line-height: 1; }
+.search-clear:hover { background: var(--soft); color: var(--ink); }
+.search-drop { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 44px rgba(16, 24, 20, 0.16); overflow: hidden; z-index: 120; }
+.search-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--soft); }
+.search-item:hover { background: var(--soft); }
+.search-item img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.search-item-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.search-item-text strong { font-size: 14px; color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-item-text small { color: var(--muted); font-size: 12px; }
+.search-item-price { font-weight: 700; color: var(--ink); font-size: 14.5px; }
+.search-none { padding: 16px; color: var(--muted); font-size: 14px; }
+.search-all { width: 100%; padding: 12px; text-align: center; color: var(--accent); font-weight: 600; font-size: 14px; background: var(--accent-soft); }
+.search-all:hover { background: #e3efe9; }
