@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useNav } from '../context/NavContext'
 import { CheckIcon } from '../components/icons'
-import { bdt } from '../lib/format'
+import Price from '../components/Price'
 
 const DELIVERY = [
   { id: 'standard', name: 'Standard delivery', note: 'Same day inside Dhaka · 24–48h nationwide', fee: 60 },
@@ -54,7 +54,7 @@ export default function CheckoutPage() {
             <div className="summary-box">
               <div><span>Payment</span><strong>{(PAYMENTS.find((p) => p.id === order.payment) || {}).name}</strong></div>
               <div><span>Delivery</span><strong>{(DELIVERY.find((d) => d.id === order.delivery) || {}).name}</strong></div>
-              <div><span>Total payable</span><strong>{bdt(order.total)}</strong></div>
+              <div><span>Total payable</span><strong><Price value={order.total} /></strong></div>
             </div>
             <p className="muted">Our pharmacist team may call {form.phone} to confirm. A confirmation message has been sent to your phone.</p>
             <button className="add-btn grow" onClick={() => go('home')}>Continue shopping</button>
@@ -107,7 +107,7 @@ export default function CheckoutPage() {
                 <label key={d.id} className={delivery === d.id ? 'radio-card active' : 'radio-card'}>
                   <input type="radio" name="delivery" checked={delivery === d.id} onChange={() => setDelivery(d.id)} />
                   <span className="radio-text"><strong>{d.name}</strong><small>{d.note}</small></span>
-                  <span className="radio-fee">{bdt(d.fee)}</span>
+                  <span className="radio-fee"><Price value={d.fee} /></span>
                 </label>
               ))}
             </section>
@@ -128,14 +128,14 @@ export default function CheckoutPage() {
             {items.map(({ product, qty }) => (
               <div className="sum-row" key={product.id}>
                 <span>{product.name} <small>× {qty}</small></span>
-                <span>{bdt(product.price * qty)}</span>
+                <span><Price value={product.price * qty} /></span>
               </div>
             ))}
-            <div className="sum-row"><span>Subtotal</span><span>{bdt(total)}</span></div>
-            <div className="sum-row"><span>Delivery</span><span>{bdt(fee)}</span></div>
-            <div className="sum-row total"><span>Total</span><strong>{bdt(total + fee)}</strong></div>
+            <div className="sum-row"><span>Subtotal</span><span><Price value={total} /></span></div>
+            <div className="sum-row"><span>Delivery</span><span><Price value={fee} /></span></div>
+            <div className="sum-row total"><span>Total</span><strong><Price value={total + fee} /></strong></div>
             {error && <p className="form-error">{error}</p>}
-            <button className="checkout-btn" onClick={placeOrder}>Place Order · {bdt(total + fee)}</button>
+            <button className="checkout-btn" onClick={placeOrder}>Place Order · <Price value={total + fee} /></button>
             <p className="hint">Demo checkout. No real payment is processed.</p>
           </aside>
         </div>
