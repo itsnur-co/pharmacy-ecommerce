@@ -3,7 +3,7 @@ import PageShell from '../components/PageShell'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useNav } from '../context/NavContext'
-import { CheckIcon } from '../components/icons'
+import { CheckIcon, LockIcon, ShieldIcon, TruckIcon } from '../components/icons'
 import Price from '../components/Price'
 
 const DELIVERY = [
@@ -11,12 +11,11 @@ const DELIVERY = [
   { id: 'express', name: 'Express delivery', note: 'Within 2–4 hours inside Dhaka', fee: 120 },
 ]
 const PAYMENTS = [
-  { id: 'cod', name: 'Cash on Delivery', note: 'Pay when your order arrives' },
-  { id: 'bkash', name: 'bKash', note: 'Pay to our merchant number after placing the order' },
-  { id: 'nagad', name: 'Nagad', note: 'Pay to our merchant number after placing the order' },
-  { id: 'card', name: 'Card', note: 'Visa, Mastercard and Amex via secure gateway' },
+  { id: 'cod', name: 'Cash on Delivery', note: 'Pay when your order arrives', chip: null },
+  { id: 'bkash', name: 'bKash', note: 'Pay to our merchant number after placing the order', chip: 'bkash' },
+  { id: 'nagad', name: 'Nagad', note: 'Pay to our merchant number after placing the order', chip: 'nagad' },
+  { id: 'card', name: 'Card', note: 'Visa, Mastercard and Amex via secure gateway', chip: 'card' },
 ]
-
 export default function CheckoutPage() {
   const { items, total, clear } = useCart()
   const { user } = useAuth()
@@ -57,13 +56,15 @@ export default function CheckoutPage() {
               <div><span>Total payable</span><strong><Price value={order.total} /></strong></div>
             </div>
             <p className="muted">Our pharmacist team may call {form.phone} to confirm. A confirmation message has been sent to your phone.</p>
-            <button className="add-btn grow" onClick={() => go('home')}>Continue shopping</button>
+            <div className="success-actions">
+              <button className="buy-btn" onClick={() => go('track')}>Track your order</button>
+              <button className="add-btn grow" onClick={() => go('home')}>Continue shopping</button>
+            </div>
           </div>
         </main>
       </PageShell>
     )
   }
-
   if (items.length === 0) {
     return (
       <PageShell>
@@ -82,10 +83,11 @@ export default function CheckoutPage() {
     <PageShell>
       <main className="page">
         <h1 className="page-title">Checkout</h1>
+        <p className="co-sub"><LockIcon size={15} /> Secure checkout · Your information stays private</p>
         <div className="co-wrap">
           <div className="co-main">
-            <section className="co-block">
-              <h2>1 · Contact and address</h2>
+            <section className="co-card">
+              <h2><span className="step-badge">1</span> Contact and address</h2>
               <div className="field-grid">
                 <label className="field">Full name<input value={form.name} onChange={set('name')} placeholder="Your name" /></label>
                 <label className="field">Mobile number<input value={form.phone} onChange={set('phone')} placeholder="01XXXXXXXXX" /></label>
@@ -100,23 +102,24 @@ export default function CheckoutPage() {
                 <label className="field">Delivery note (optional)<input value={form.note} onChange={set('note')} placeholder="e.g. call before arrival" /></label>
               </div>
             </section>
-
-            <section className="co-block">
-              <h2>2 · Delivery method</h2>
+            <section className="co-card">
+              <h2><span className="step-badge">2</span> Delivery method</h2>
               {DELIVERY.map((d) => (
                 <label key={d.id} className={delivery === d.id ? 'radio-card active' : 'radio-card'}>
                   <input type="radio" name="delivery" checked={delivery === d.id} onChange={() => setDelivery(d.id)} />
+                  <span className="radio-ic"><TruckIcon size={19} /></span>
                   <span className="radio-text"><strong>{d.name}</strong><small>{d.note}</small></span>
                   <span className="radio-fee"><Price value={d.fee} /></span>
                 </label>
               ))}
             </section>
 
-            <section className="co-block">
-              <h2>3 · Payment method</h2>
+            <section className="co-card">
+              <h2><span className="step-badge">3</span> Payment method</h2>
               {PAYMENTS.map((p) => (
                 <label key={p.id} className={payment === p.id ? 'radio-card active' : 'radio-card'}>
                   <input type="radio" name="payment" checked={payment === p.id} onChange={() => setPayment(p.id)} />
+                  {p.chip && <span className={'pay-chip ' + p.chip}>{p.id === 'card' ? 'CARD' : p.name}</span>}
                   <span className="radio-text"><strong>{p.name}</strong><small>{p.note}</small></span>
                 </label>
               ))}
@@ -125,17 +128,24 @@ export default function CheckoutPage() {
 
           <aside className="co-summary">
             <h2>Order summary</h2>
-            {items.map(({ product, qty }) => (
-              <div className="sum-row" key={product.id}>
-                <span>{product.name} <small>× {qty}</small></span>
-                <span><Price value={product.price * qty} /></span>
-              </div>
-            ))}
+            <div className="sum-items">
+              {items.map(({ product, qty }) => (
+                <div className="sum-item" key={product.id}>
+                  {product.img && <img src={product.img} alt="" />}
+                  <span className="sum-item-name">{product.name} <small>× {qty}</small></span>
+                  <span className="sum-item-price"><Price value={product.price * qty} /></span>
+                </div>
+              ))}
+            </div>
             <div className="sum-row"><span>Subtotal</span><span><Price value={total} /></span></div>
             <div className="sum-row"><span>Delivery</span><span><Price value={fee} /></span></div>
             <div className="sum-row total"><span>Total</span><strong><Price value={total + fee} /></strong></div>
             {error && <p className="form-error">{error}</p>}
             <button className="checkout-btn" onClick={placeOrder}>Place Order · <Price value={total + fee} /></button>
+            <div className="co-trust">
+              <span><ShieldIcon size={15} /> 100% authentic</span>
+              <span><LockIcon size={14} /> Secure payment</span>
+            </div>
             <p className="hint">Demo checkout. No real payment is processed.</p>
           </aside>
         </div>
