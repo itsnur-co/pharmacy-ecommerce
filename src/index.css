@@ -408,3 +408,33 @@ svg { flex: none; }
 }
 .catnav button, .cats button { display: inline-flex; align-items: center; gap: 7px; }
 .catnav button svg, .cats button svg { flex: none; }
+/* ---------- UI v8: Arogga-grade polish, bold icons, search fix ---------- */
+.header { box-shadow: 0 1px 0 rgba(16, 24, 20, 0.02), 0 8px 24px rgba(16, 24, 20, 0.04); }
+.icon-btn { border-color: #d8e2dc; color: #182420; }
+.icon-btn:hover { border-color: var(--accent); }
+.upload-btn { border-width: 1.5px; }
+.section-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.search-drop { border: 1.5px solid #c3d2c9; border-radius: 16px; box-shadow: 0 24px 54px rgba(16, 24, 20, 0.2); }
+.search-item { padding: 10px 14px; border-bottom: 1px solid #eef2f0; background: #fff; border-top: none; border-left: none; border-right: none; cursor: pointer; }
+.search-item:last-of-type { border-bottom: none; }
+.search-item:hover { background: #f2f7f4; }
+.search-item img { width: 44px; height: 44px; }
+.search-item-price { color: var(--accent-dark); }
+.card { border-radius: 14px; border-color: #e0e9e3; box-shadow: 0 1px 3px rgba(16, 24, 20, 0.05); transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+.card:hover { border-color: #b9cec2; box-shadow: 0 14px 34px rgba(16, 24, 20, 0.1); transform: translateY(-2px); }
+.card-img { background: #fbfcfb; }
+.card-img img { transition: transform 0.35s ease; }
+.card:hover .card-img img { transform: scale(1.045); }
+.card-name { font-weight: 600; font-size: 15.5px; color: var(--ink); }
+.card-body { padding: 13px 15px 15px; }
+.price-block .price { font-size: 18px; font-weight: 800; }
+.price-block .old { font-size: 13.5px; }
+.add-btn-card { background: #fff; border: 1.5px solid var(--accent); padding: 9px 22px; border-radius: 9px; }
+.add-btn-card:hover { background: var(--accent); color: #fff; }
+.wish-btn { border-color: #d8e2dc; }
+.wish-btn:hover { color: #d33f49; border-color: #f0c6c9; }
+.star { color: #e2e8e4; }
+.delivery-pill { background: #eef1ef; }
+.logo { font-size: 23px; }
+.catnav button, .cats button { font-weight: 600; }
+.catnav button.active, .cats button.active { box-shadow: 0 4px 12px rgba(16, 24, 20, 0.12); }
