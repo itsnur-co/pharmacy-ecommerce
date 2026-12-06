@@ -484,3 +484,30 @@ svg { flex: none; }
 .co-trust span { display: inline-flex; align-items: center; gap: 5px; }
 .success-actions { display: flex; gap: 10px; width: 100%; }
 .success-actions .add-btn { margin-top: 0; }
+
+/* ---------- Responsive fixes: mobile product grid (QA 2026-12-06) ---------- */
+@media (max-width: 640px) {
+  .section { padding: 34px 16px 4px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px 16px 32px; }
+  .grid.tight { padding: 14px 0 10px; }
+  .card-img { height: 128px; }
+  .card-body { padding: 10px 11px 12px; gap: 3px; }
+  .card-name { font-size: 13.5px; min-height: 37px; line-height: 1.35; }
+  .brand { font-size: 10.5px; }
+  .unit { font-size: 11.5px; }
+  .delivery-pill { font-size: 9.5px; padding: 2px 6px 2px 3px; }
+  .rocket-dot { width: 15px; height: 15px; }
+  .price-block .price { font-size: 15.5px; }
+  .price-block .old { font-size: 12px; }
+  .add-btn-card { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+  .card-foot { gap: 8px; padding-top: 8px; }
+  .wish-btn { width: 30px; height: 30px; }
+  .ribbon { width: 31px; left: 8px; }
+  .ribbon strong { font-size: 10.5px; }
+  .stars-row { gap: 4px; }
+  .rev-count { font-size: 11px; }
+  .pd-table { font-size: 13px; }
+  .pd-table th, .pd-table td { padding: 8px 9px; }
+  .pd-table th { width: 108px; }
+  .success-actions { flex-wrap: wrap; }
+  }
