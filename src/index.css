@@ -524,3 +524,5 @@ svg { flex: none; }
   .search input, .field input, .field select, .field textarea, .track-form input { font-size: 16px; }
   .section { padding: 26px 16px 4px; }
 }
+.pd-meta li { display: flex; gap: 10px; align-items: flex-start; }
+.pd-meta li svg { color: var(--accent); flex: none; margin-top: 1px; }
