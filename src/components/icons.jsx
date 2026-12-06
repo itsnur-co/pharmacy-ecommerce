@@ -127,3 +127,10 @@ export const AppleIcon = ({ size = 22 }) => (
 export const PlayIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D2FF" d="M4.5 2.8c-.3.3-.5.7-.5 1.2v16c0 .5.2.9.5 1.2l9.7-9.2-9.7-9.2z"/><path fill="#00F076" d="M4.5 2.8l9.7 9.2 3.2-3.7L6.2 2.7c-.7-.3-1.4-.2-1.7.1z"/><path fill="#FFCE00" d="M17.4 8.3 14.2 12l3.2 3.7 3.9-2.2c1.1-.6 1.1-1.6 0-2.2l-3.9-3z"/><path fill="#FF3A44" d="M4.5 21.2c.3.3 1 .4 1.7.1l11.2-5.6-3.2-3.7-9.7 9.2z"/></svg>
 )
+
+export const ReturnIcon = ({ size = 18 }) => (
+  <S size={size} sw={2.4}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></S>
+)
+export const CardIcon = ({ size = 18 }) => (
+  <S size={size} sw={2.4}><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></S>
+)
