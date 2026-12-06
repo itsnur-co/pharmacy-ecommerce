@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useNav } from '../context/NavContext'
-import { HeartIcon, Stars, BoxIcon } from '../components/icons'
+import { HeartIcon, Stars, BoxIcon, TruckIcon, ShieldIcon, ReturnIcon, CardIcon } from '../components/icons'
 import Price from '../components/Price'
 import { products, categories } from '../data/products'
 
@@ -84,10 +84,10 @@ export default function ProductPage({ product }) {
             </div>
 
             <ul className="pd-meta">
-              <li><strong>Delivery</strong> Same day inside Dhaka, 24–48h nationwide</li>
-              <li><strong>Genuine</strong> 100% genuine, sourced from authorised distributors</li>
-              <li><strong>Returns</strong> Easy replacement for damaged or wrong items</li>
-              <li><strong>Payment</strong> bKash, Nagad, card or cash on delivery</li>
+              <li><TruckIcon size={18} /><span><strong>Delivery</strong> Same day inside Dhaka, 24–48h nationwide</span></li>
+              <li><ShieldIcon size={18} /><span><strong>Genuine</strong> 100% genuine, sourced from authorised distributors</span></li>
+              <li><ReturnIcon size={18} /><span><strong>Returns</strong> Easy replacement for damaged or wrong items</span></li>
+              <li><CardIcon size={18} /><span><strong>Payment</strong> bKash, Nagad, card or cash on delivery</span></li>
             </ul>
           </div>
         </div>
