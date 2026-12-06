@@ -90,3 +90,16 @@
 .brand-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(14, 122, 95, .12); }
 .brand-logo { height: 38px; width: auto; max-width: 150px; object-fit: contain; }
 .brand-desc { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- Responsive fixes (QA 2026-12-06) ---------- */
+.hero-copy { padding-left: 88px; }
+@media (max-width: 640px) {
+  .hero-arrow { display: none; }
+  .hero-copy { padding-left: 22px; padding-right: 22px; }
+  .popup-close { width: 38px; height: 38px; }
+  .popup-title { font-size: 34px; }
+}
+.catnav { -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, #000 92%, transparent 100%); }
+@media (max-width: 1024px) {
+  .stat-chip { flex: 1 1 42%; min-width: 150px; }
+}
