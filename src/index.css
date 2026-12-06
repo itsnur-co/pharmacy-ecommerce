@@ -511,3 +511,16 @@ svg { flex: none; }
   .pd-table th { width: 108px; }
   .success-actions { flex-wrap: wrap; }
   }
+
+/* ---------- Design polish: typography, spacing, alignment ---------- */
+.price, .old, .pd-price, .co-line, .co-total, .sum-item-price, .sum-row, .total-row, .popup-timer strong { font-variant-numeric: tabular-nums; }
+.section { padding: 30px 24px 8px; }
+.grid { padding-bottom: 44px; }
+.hero-copy h2, .section-head h2, .auth-title, .pd-title { text-wrap: balance; }
+.btn-primary, .btn-ghost, .add-btn-card, .place-order, .checkout-btn, .auth-submit, .buy-btn, .add-btn { letter-spacing: 0.01em; }
+.pd-price { letter-spacing: -0.01em; }
+.section-head { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .search input, .field input, .field select, .field textarea, .track-form input { font-size: 16px; }
+  .section { padding: 26px 16px 4px; }
+}
