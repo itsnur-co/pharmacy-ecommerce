@@ -608,3 +608,64 @@ svg { flex: none; }
   .shop-page .shop-cats { display: flex; }
   .sort-wrap select { font-size: 16px; }
 }
+
+/* ---------- Shop page v3 (Arogga-style listing) ---------- */
+.shop-v3 { padding-bottom: 44px; }
+.shop-v3 .page-title { font-size: 32px; }
+
+/* Category tiles row */
+.cat-tiles { display: flex; gap: 12px; overflow-x: auto; padding: 14px 2px 18px; scrollbar-width: none; -ms-overflow-style: none; }
+.cat-tiles::-webkit-scrollbar { display: none; }
+.cat-tile { flex: 0 0 auto; width: 106px; padding: 14px 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 9px; transition: border-color 0.15s ease, background 0.15s ease; }
+.cat-tile:hover { border-color: #b9cec2; }
+.cat-tile .tile-icon { display: flex; color: var(--accent); }
+.cat-tile .tile-name { font-size: 12.5px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--ink); }
+.cat-tile.active { border-color: var(--accent); background: var(--accent-soft); }
+.cat-tile.active .tile-name { color: var(--accent); }
+
+/* Filters sidebar: single white card */
+.shop-v3 .shop-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 28px; margin-top: 2px; }
+.shop-v3 .shop-side { top: 100px; }
+.filters-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px 12px; max-height: calc(100vh - 122px); overflow-y: auto; scrollbar-width: thin; }
+.filters-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 0 11px; border-bottom: 1px solid var(--line); }
+.filters-head h2 { font-size: 17px; font-weight: 800; }
+.clear-all { background: none; border: none; color: var(--danger); font-size: 13.5px; font-weight: 600; padding: 2px 0; }
+.clear-all:hover { text-decoration: underline; }
+.shop-v3 .side-group { border: none; border-radius: 0; background: none; padding: 15px 0 5px; }
+.shop-v3 .side-group + .side-group { border-top: 1px solid var(--line); }
+.shop-v3 .side-title { text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.side-note { font-size: 13px; padding: 4px 10px; }
+.brand-search { width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; background: var(--soft); outline: none; margin-bottom: 6px; }
+.brand-search:focus { border-color: var(--accent); background: #fff; }
+
+/* Toolbar + grid */
+.shop-v3 .shop-toolbar { margin: 4px 0 2px; }
+.shop-v3 .sort-wrap select { border-radius: 8px; }
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 12px 0 16px; }
+@media (max-width: 1024px) {
+  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+}
+@media (max-width: 900px) {
+  .shop-v3 .shop-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cat-tile { width: 92px; padding: 12px 6px 10px; }
+}
+
+/* ProductCard, shop context only: flat clinical card, blue ribbon, stacked price, outlined ADD */
+.shop-v3 .card { border-radius: 8px; border-color: #e3eae6; box-shadow: none; }
+.shop-v3 .card:hover { transform: none; border-color: #c4d6cc; box-shadow: 0 6px 18px rgba(16, 24, 20, 0.07); }
+.shop-v3 .card-img { height: 168px; background: #fff; }
+.shop-v3 .card-img img { transition: none; }
+.shop-v3 .card:hover .card-img img { transform: none; }
+.shop-v3 .ribbon { background: #1e6fb8; width: 38px; }
+.shop-v3 .card-name { font-weight: 700; }
+.shop-v3 .price-block .old { font-size: 13px; color: var(--muted); }
+.shop-v3 .price-block .price { font-size: 18px; font-weight: 800; color: var(--ink); }
+.shop-v3 .add-btn-card { background: #fff; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 8px 18px; text-transform: uppercase; }
+.shop-v3 .add-btn-card:hover { background: var(--accent); color: #fff; }
+@media (max-width: 640px) {
+  .shop-v3 .card-img { height: 128px; }
+  .shop-v3 .add-btn-card { padding: 7px 12px; }
+}
