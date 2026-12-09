@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
-import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, ShieldIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon } from './icons'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon } from './icons'
 import Price from './Price'
+import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 
 export function TopBar() {
   return (
@@ -115,7 +115,6 @@ export function Collections() {
 
 export function WhyUs() {
   const points = [
-    { t: '100% authentic medicines', d: 'Sourced directly from licensed manufacturers and authorised distributors. No third-party marketplace stock.' },
     { t: 'Licensed pharmacist team', d: 'Every order passes a clinical review by registered pharmacists before dispatch.' },
     { t: 'Fast home delivery', d: 'Same-day in Dhaka, nationwide in 1 to 3 days. Cold-chain bags for temperature-sensitive items.' },
     { t: 'Widest product range', d: '5,000+ products across medicine, devices, baby care, beauty and wellness.' },
@@ -228,7 +227,6 @@ export function Footer() {
           <p className="foot-tag">The primary healthcare platform for Bangladesh</p>
         </div>
         <div className="value-props">
-          <div className="value-prop"><span className="vp-icon"><ShieldIcon /></span><div><strong>100% Authentic</strong><small>DGDA verified sources</small></div></div>
           <div className="value-prop"><span className="vp-icon"><HeartIcon size={19} /></span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
           <div className="value-prop"><span className="vp-icon"><ZapIcon /></span><div><strong>Tech driven</strong><small>Fast, tracked delivery</small></div></div>
         </div>
@@ -275,6 +273,11 @@ export function Footer() {
             <span className="logo-tile"><img src="/logos/steadfast.png" alt="Steadfast" /></span>
           </div>
         </div>
+        <div className="foot-legal">
+          <h4>Trade License</h4>
+          <p>Trade License Number: TRAD/DNCC/012345/2026</p>
+          <p>DBID: 123456789</p>
+        </div>
       </div>
       <div className="foot-apps">
         <div>
@@ -284,7 +287,7 @@ export function Footer() {
             <button className="store-badge"><AppleIcon size={24} /><span><small>Download on the</small><strong>App Store</strong></span></button>
           </div>
         </div>
-        <div>
+        <div className="social-block">
           <h4>Connect in Social</h4>
           <div className="social-row">
             <span className="social-dot fb"><FacebookIcon /></span>
@@ -293,15 +296,12 @@ export function Footer() {
             <span className="social-dot li"><LinkedinIcon /></span>
           </div>
         </div>
-        <div className="foot-legal">
-          <p>Trade License Number: TRAD/DNCC/012345/2026</p>
-          <p>DBID: 123456789</p>
-        </div>
       </div>
       <p className="foot-note center">© 2026 MediStore. All rights reserved. · Pharmacy e-commerce demo, built with React</p>
     </footer>
   )
 }
+
 const BRANDS = [
   { name: 'Square', key: 'Square', logo: 'square.png', desc: 'Pharmaceuticals · Bangladesh', mono: 'Sq' },
   { name: 'Beximco', key: 'Beximco', logo: 'beximco.png', desc: 'Pharmaceuticals · Bangladesh', mono: 'Bx' },
@@ -323,7 +323,7 @@ export function Brands({ onBrand }) {
         <h2 className="section-title">Trusted brands</h2>
       </div>
       <p className="brands-sub">Every product is sourced from verified manufacturers and checked by our pharmacists. Tap a brand to see its products.</p>
-      <div className="brand-grid">
+      <div className="brand-rail">
         {BRANDS.map((b) => (
           <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
             <img className="brand-logo" src={'/logos/brands/' + b.logo} alt={b.name} loading="lazy" />
