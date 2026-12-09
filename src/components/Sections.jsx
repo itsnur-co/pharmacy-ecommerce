@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon } from './icons'
+import { useEffect, useRef, useState } from 'react'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
 import Price from './Price'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 
@@ -316,14 +316,40 @@ const BRANDS = [
 ]
 
 export function Brands({ onBrand }) {
+  const railRef = useRef(null)
+  const [canLeft, setCanLeft] = useState(false)
+  const [canRight, setCanRight] = useState(false)
+
+  const updateArrows = () => {
+    const el = railRef.current
+    if (!el) return
+    setCanLeft(el.scrollLeft > 4)
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }
+
+  useEffect(() => {
+    updateArrows()
+    window.addEventListener('resize', updateArrows)
+    return () => window.removeEventListener('resize', updateArrows)
+  }, [])
+
+  const scrollRail = (dir) => {
+    const el = railRef.current
+    if (el) el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.8), behavior: 'smooth' })
+  }
+
   return (
     <section className="section">
       <p className="kicker">Shop by brand</p>
       <div className="section-head">
         <h2 className="section-title">Trusted brands</h2>
+        <div className="rail-arrows">
+          <button className="rail-arrow" onClick={() => scrollRail(-1)} disabled={!canLeft} aria-label="Scroll brands left"><ChevronLeftIcon /></button>
+          <button className="rail-arrow" onClick={() => scrollRail(1)} disabled={!canRight} aria-label="Scroll brands right"><ChevronRightIcon /></button>
+        </div>
       </div>
       <p className="brands-sub">Every product is sourced from verified manufacturers and checked by our pharmacists. Tap a brand to see its products.</p>
-      <div className="brand-rail">
+      <div className="brand-rail" ref={railRef} onScroll={updateArrows}>
         {BRANDS.map((b) => (
           <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
             <img className="brand-logo" src={'/logos/brands/' + b.logo} alt={b.name} loading="lazy" />
