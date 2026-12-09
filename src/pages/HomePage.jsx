@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
 import CartDrawer from '../components/CartDrawer'
@@ -7,7 +7,7 @@ import SalePopup from '../components/SalePopup'
 import { Brands, Footer } from '../components/Sections'
 import { categories, products } from '../data/products'
 import { useNav } from '../context/NavContext'
-import { PillIcon, GridIcon, LeafIcon, DropletIcon, BottleIcon, PulseIcon, AidIcon, ZapIcon, HeartIcon, SparklesIcon, SmileIcon, BandageIcon, HomeIcon, RxIcon, TruckIcon } from '../components/icons'
+import { PillIcon, GridIcon, LeafIcon, DropletIcon, BottleIcon, PulseIcon, AidIcon, ZapIcon, HeartIcon, SparklesIcon, SmileIcon, BandageIcon, HomeIcon, RxIcon, TruckIcon, ChevronLeftIcon, ChevronRightIcon, ArrowRightIcon } from '../components/icons'
 
 const CAT_ICONS = {
   all: GridIcon,
@@ -46,6 +46,52 @@ const SLIDES = [
   { img: '/images/promo.webp', dark: true, kicker: 'Winter wellness sale', title: 'Up to 30% off wellness essentials', text: 'Vitamins, supplements and everyday care from brands you trust, at honest prices.', cta: 'vitamins' },
   { img: '/images/p1.webp', dark: false, kicker: 'Prescription orders', title: 'Upload a prescription. We handle the rest.', text: 'Send a photo of your prescription and our licensed pharmacists prepare your order and call to confirm.', cta: 'upload' },
 ]
+
+function RailSection({ id, kicker, title, count, onViewAll, children }) {
+  const railRef = useRef(null)
+  const [canLeft, setCanLeft] = useState(false)
+  const [canRight, setCanRight] = useState(false)
+
+  const updateArrows = () => {
+    const el = railRef.current
+    if (!el) return
+    setCanLeft(el.scrollLeft > 4)
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }
+
+  useEffect(() => {
+    updateArrows()
+    window.addEventListener('resize', updateArrows)
+    return () => window.removeEventListener('resize', updateArrows)
+  }, [])
+
+  const scrollRail = (dir) => {
+    const el = railRef.current
+    if (el) el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.8), behavior: 'smooth' })
+  }
+
+  return (
+    <section className="section" id={id}>
+      <p className="kicker">{kicker}</p>
+      <div className="section-head">
+        <h2 className="section-title">{title}</h2>
+        <div className="head-actions">
+          {count != null && <span className="see-all-static">{count} products</span>}
+          {onViewAll && (
+            <button className="see-all" onClick={onViewAll}>View All <ArrowRightIcon size={15} /></button>
+          )}
+          <div className="rail-arrows">
+            <button className="rail-arrow" onClick={() => scrollRail(-1)} disabled={!canLeft} aria-label={'Scroll ' + title + ' left'}><ChevronLeftIcon /></button>
+            <button className="rail-arrow" onClick={() => scrollRail(1)} disabled={!canRight} aria-label={'Scroll ' + title + ' right'}><ChevronRightIcon /></button>
+          </div>
+        </div>
+      </div>
+      <div className="rail" ref={railRef} onScroll={updateArrows}>
+        {children}
+      </div>
+    </section>
+  )
+}
 
 export default function HomePage() {
   const { go } = useNav()
@@ -175,27 +221,14 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="section">
-            <p className="kicker">Handpicked for you</p>
-            <div className="section-head">
-              <h2 className="section-title">Top picks</h2>
-            </div>
-            <div className="rail">
-              {topPicks.map((p) => <ProductCard key={p.id} product={p} />)}
-            </div>
-          </section>
+          <RailSection kicker="Handpicked for you" title="Top picks" onViewAll={() => go('shop', { category: 'all' })}>
+            {topPicks.map((p) => <ProductCard key={p.id} product={p} />)}
+          </RailSection>
 
           {carousels.map((c) => (
-            <section className="section" id={'cat-' + c.id} key={c.id}>
-              <p className="kicker">Category</p>
-              <div className="section-head">
-                <h2 className="section-title">{c.name}</h2>
-                <span className="see-all-static">{c.items.length} products</span>
-              </div>
-              <div className="rail">
-                {c.items.map((p) => <ProductCard key={p.id} product={p} />)}
-              </div>
-            </section>
+            <RailSection id={'cat-' + c.id} key={c.id} kicker="Category" title={c.name} count={c.items.length} onViewAll={() => go('shop', { category: c.id })}>
+              {c.items.map((p) => <ProductCard key={p.id} product={p} />)}
+            </RailSection>
           ))}
 
           <Brands onBrand={pickBrand} />
