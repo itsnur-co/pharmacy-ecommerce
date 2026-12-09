@@ -3,6 +3,26 @@ import PageShell from '../components/PageShell'
 import ProductCard from '../components/ProductCard'
 import { useNav } from '../context/NavContext'
 import { categories, products } from '../data/products'
+import {
+  GridIcon, PillIcon, ZapIcon, DropletIcon, BottleIcon, PulseIcon, AidIcon,
+  HeartIcon, SparklesIcon, SmileIcon, LeafIcon, BandageIcon, HomeIcon,
+} from '../components/icons'
+
+const CAT_ICONS = {
+  all: GridIcon,
+  medicine: PillIcon,
+  vitamins: ZapIcon,
+  'personal-care': DropletIcon,
+  'baby-care': BottleIcon,
+  devices: PulseIcon,
+  'first-aid': AidIcon,
+  'diabetes-care': HeartIcon,
+  'skin-care': SparklesIcon,
+  'dental-care': SmileIcon,
+  herbal: LeafIcon,
+  surgical: BandageIcon,
+  'home-care': HomeIcon,
+}
 
 const SORTS = [
   { id: 'featured', label: 'Featured' },
@@ -10,8 +30,25 @@ const SORTS = [
   { id: 'rating', label: 'Top Rated' },
   { id: 'price-asc', label: 'Price: Low to High' },
   { id: 'price-desc', label: 'Price: High to Low' },
-  { id: 'discount', label: 'Discount' },
+  { id: 'discount', label: 'Discount: High to Low' },
   { id: 'name', label: 'Name: A to Z' },
+]
+
+const PRICE_OPTIONS = [
+  { id: 'all', label: 'All prices', test: () => true },
+  { id: 'u500', label: 'Under ৳500', test: (p) => p.price < 500 },
+  { id: '500-1000', label: '৳500 – ৳1,000', test: (p) => p.price >= 500 && p.price <= 1000 },
+  { id: '1000-2000', label: '৳1,000 – ৳2,000', test: (p) => p.price > 1000 && p.price <= 2000 },
+  { id: 'o2000', label: 'Over ৳2,000', test: (p) => p.price > 2000 },
+]
+
+const DISCOUNT_OPTIONS = [
+  { value: 0, label: 'All discounts' },
+  { value: 10, label: '10% and above' },
+  { value: 20, label: '20% and above' },
+  { value: 30, label: '30% and above' },
+  { value: 40, label: '40% and above' },
+  { value: 50, label: '50% and above' },
 ]
 
 const RX_OPTIONS = [
@@ -28,6 +65,9 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
   const [sort, setSort] = useState('featured')
   const [brands, setBrands] = useState([])
   const [rx, setRx] = useState('all')
+  const [price, setPrice] = useState('all')
+  const [discount, setDiscount] = useState(0)
+  const [brandQuery, setBrandQuery] = useState('')
 
   const active = categories.find((c) => c.id === category) || categories[0]
 
@@ -48,11 +88,19 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]))
   }, [inCategory])
 
+  const visibleBrands = useMemo(() => {
+    const q = brandQuery.trim().toLowerCase()
+    return q ? brandOptions.filter(([b]) => b.toLowerCase().includes(q)) : brandOptions
+  }, [brandOptions, brandQuery])
+
   const items = useMemo(() => {
+    const priceTest = (PRICE_OPTIONS.find((o) => o.id === price) || PRICE_OPTIONS[0]).test
     const filtered = inCategory.filter(
       (p) =>
         (brands.length === 0 || brands.includes(p.brand)) &&
-        (rx === 'all' || (rx === 'rx' ? p.rx : !p.rx)),
+        (rx === 'all' || (rx === 'rx' ? p.rx : !p.rx)) &&
+        priceTest(p) &&
+        discountPct(p) >= discount,
     )
     const list = [...filtered]
     switch (sort) {
@@ -78,27 +126,34 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
         break
     }
     return list
-  }, [inCategory, brands, rx, sort])
+  }, [inCategory, brands, rx, price, discount, sort])
 
-  const filtersActive = brands.length > 0 || rx !== 'all'
+  const filtersActive = brands.length > 0 || rx !== 'all' || price !== 'all' || discount > 0
+
+  const resetFilters = () => {
+    setBrands([])
+    setRx('all')
+    setPrice('all')
+    setDiscount(0)
+    setBrandQuery('')
+  }
 
   const pickCategory = (id) => {
     setCategory(id)
-    setBrands([])
-    setRx('all')
+    resetFilters()
+  }
+
+  const clearAll = () => {
+    setCategory('all')
+    resetFilters()
   }
 
   const toggleBrand = (brand) =>
     setBrands((prev) => (prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]))
 
-  const clearFilters = () => {
-    setBrands([])
-    setRx('all')
-  }
-
   return (
     <PageShell>
-      <main className="page shop-page">
+      <main className="page shop-page shop-v3">
         <nav className="crumbs" aria-label="Breadcrumb">
           <button onClick={() => go('home')}>Home</button>
           <span aria-hidden="true">/</span>
@@ -109,59 +164,105 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
         <p className="kicker">Shop</p>
         <h1 className="page-title">{active.name}</h1>
 
-        <div className="shop-cats">
-          {categories.map((c) => (
-            <button key={c.id} className={category === c.id ? 'active' : ''} onClick={() => pickCategory(c.id)}>
-              {c.name}
-            </button>
-          ))}
+        <div className="cat-tiles" role="tablist" aria-label="Categories">
+          {categories.map((c) => {
+            const Icon = CAT_ICONS[c.id] || GridIcon
+            return (
+              <button
+                key={c.id}
+                className={category === c.id ? 'cat-tile active' : 'cat-tile'}
+                onClick={() => pickCategory(c.id)}
+                aria-pressed={category === c.id}
+              >
+                <span className="tile-icon"><Icon size={26} /></span>
+                <span className="tile-name">{c.name}</span>
+              </button>
+            )
+          })}
         </div>
 
         <div className="shop-layout">
           <aside className="shop-side">
-            <div className="side-group">
-              <h3 className="side-title">Categories</h3>
-              <ul className="cat-list">
-                {categories.map((c) => (
-                  <li key={c.id}>
-                    <button
-                      className={category === c.id ? 'cat-item active' : 'cat-item'}
-                      onClick={() => pickCategory(c.id)}
-                    >
-                      <span>{c.name}</span>
-                      <span className="cat-count">{counts[c.id] || 0}</span>
-                    </button>
-                  </li>
+            <div className="filters-card">
+              <div className="filters-head">
+                <h2>Filters</h2>
+                <button className="clear-all" onClick={clearAll}>Clear All</button>
+              </div>
+
+              <div className="side-group">
+                <h3 className="side-title">Category</h3>
+                <ul className="cat-list">
+                  {categories.map((c) => (
+                    <li key={c.id}>
+                      <button
+                        className={category === c.id ? 'cat-item active' : 'cat-item'}
+                        onClick={() => pickCategory(c.id)}
+                      >
+                        <span>{c.name}</span>
+                        <span className="cat-count">{counts[c.id] || 0}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="side-group">
+                <h3 className="side-title">Price</h3>
+                {PRICE_OPTIONS.map((o) => (
+                  <label key={o.id} className="check-row">
+                    <input type="radio" name="price-filter" checked={price === o.id} onChange={() => setPrice(o.id)} />
+                    <span className="check-name">{o.label}</span>
+                  </label>
                 ))}
-              </ul>
-            </div>
+              </div>
 
-            <div className="side-group">
-              <h3 className="side-title">Brand</h3>
-              {brandOptions.map(([brand, n]) => (
-                <label key={brand} className="check-row">
-                  <input type="checkbox" checked={brands.includes(brand)} onChange={() => toggleBrand(brand)} />
-                  <span className="check-name">{brand}</span>
-                  <span className="cat-count">{n}</span>
-                </label>
-              ))}
-            </div>
+              <div className="side-group">
+                <h3 className="side-title">Discount</h3>
+                {DISCOUNT_OPTIONS.map((o) => (
+                  <label key={o.value} className="check-row">
+                    <input
+                      type="radio"
+                      name="discount-filter"
+                      checked={discount === o.value}
+                      onChange={() => setDiscount(o.value)}
+                    />
+                    <span className="check-name">{o.label}</span>
+                  </label>
+                ))}
+              </div>
 
-            <div className="side-group">
-              <h3 className="side-title">Prescription</h3>
-              {RX_OPTIONS.map((o) => (
-                <label key={o.id} className="check-row">
-                  <input type="radio" name="rx-filter" checked={rx === o.id} onChange={() => setRx(o.id)} />
-                  <span className="check-name">{o.label}</span>
-                </label>
-              ))}
-            </div>
+              <div className="side-group">
+                <h3 className="side-title">Brands</h3>
+                {brandOptions.length > 6 && (
+                  <input
+                    className="brand-search"
+                    type="search"
+                    placeholder="Search brands"
+                    value={brandQuery}
+                    onChange={(e) => setBrandQuery(e.target.value)}
+                    aria-label="Search brands"
+                  />
+                )}
+                {visibleBrands.map(([brand, n]) => (
+                  <label key={brand} className="check-row">
+                    <input type="checkbox" checked={brands.includes(brand)} onChange={() => toggleBrand(brand)} />
+                    <span className="check-name">{brand}</span>
+                    <span className="cat-count">{n}</span>
+                  </label>
+                ))}
+                {visibleBrands.length === 0 && <p className="muted side-note">No brands match your search.</p>}
+              </div>
 
-            {filtersActive && (
-              <button className="clear-filters" onClick={clearFilters}>
-                Clear all filters
-              </button>
-            )}
+              <div className="side-group">
+                <h3 className="side-title">Prescription</h3>
+                {RX_OPTIONS.map((o) => (
+                  <label key={o.id} className="check-row">
+                    <input type="radio" name="rx-filter" checked={rx === o.id} onChange={() => setRx(o.id)} />
+                    <span className="check-name">{o.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
           </aside>
 
           <div className="shop-main">
@@ -171,7 +272,7 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
                 {category !== 'all' ? <> in <strong>{active.name}</strong></> : null}
               </p>
               <label className="sort-wrap">
-                Sort by
+                Sort by:
                 <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
                   {SORTS.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -185,14 +286,12 @@ export default function ShopPage({ category: initialCategory = 'all' }) {
             {items.length === 0 ? (
               <div className="empty">
                 <p>No products match the selected filters.</p>
-                {filtersActive && (
-                  <button className="clear-filters" onClick={clearFilters}>
-                    Clear all filters
-                  </button>
-                )}
+                <button className="clear-filters" onClick={clearAll}>
+                  Clear all filters
+                </button>
               </div>
             ) : (
-              <div className="grid tight">
+              <div className="shop-grid">
                 {items.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
