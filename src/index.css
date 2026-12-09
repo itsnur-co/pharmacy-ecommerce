@@ -568,3 +568,9 @@ svg { flex: none; }
   .foot-apps .social-block { justify-self: start; text-align: left; }
   .foot-apps .social-block .social-row { justify-content: flex-start; }
 }
+
+/* ---------- Shop page (2026-12-09): category filter chips ---------- */
+.shop-cats { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
+.shop-cats button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: var(--ink); transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+.shop-cats button:hover { border-color: var(--accent); color: var(--accent); }
+.shop-cats button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
