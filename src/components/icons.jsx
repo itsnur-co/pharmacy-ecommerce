@@ -95,6 +95,18 @@ export const PulseIcon = ({ size = 17 }) => (
 export const AidIcon = ({ size = 17 }) => (
   <S size={size} sw={2.5}><path d="M12 11v4" /> <path d="M14 13h-4" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M18 6v14" /> <path d="M6 6v14" /> <rect width="20" height="14" x="2" y="6" rx="2" /></S>
 )
+export const SmileIcon = ({ size = 17 }) => (
+  <S size={size} sw={2.5}><circle cx="12" cy="12" r="10" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <path d="M9 9h.01" /> <path d="M15 9h.01" /></S>
+)
+export const SparklesIcon = ({ size = 17 }) => (
+  <S size={size} sw={2.5}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" /> <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" /></S>
+)
+export const BandageIcon = ({ size = 17 }) => (
+  <S size={size} sw={2.5}><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)" /> <path d="M10.2 10.2h.01" /> <path d="M13.8 13.8h.01" /> <path d="M13.8 10.2h.01" /> <path d="M10.2 13.8h.01" /></S>
+)
+export const HomeIcon = ({ size = 17 }) => (
+  <S size={size} sw={2.5}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="M9 22V12h6v10" /></S>
+)
 
 export const FacebookIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.2h2.42l.36-2.8H13.5V10.1c0-.81.23-1.36 1.39-1.36h1.49V6.24c-.26-.03-1.14-.11-2.17-.11-2.15 0-3.62 1.31-3.62 3.72v2.05H8.16v2.8h2.43v7.2a10 10 0 0 0 2.91 0z" /></svg>
