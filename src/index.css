@@ -574,3 +574,37 @@ svg { flex: none; }
 .shop-cats button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: var(--ink); transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
 .shop-cats button:hover { border-color: var(--accent); color: var(--accent); }
 .shop-cats button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- Shop page v2 (2026-12-09): Arogga-style listing — sidebar filters, sort toolbar ---------- */
+.crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.crumbs button { background: none; border: none; padding: 0; color: var(--muted); font-weight: 500; }
+.crumbs button:hover { color: var(--accent); }
+.crumb-current { color: var(--ink); font-weight: 600; }
+.shop-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 10px; }
+.shop-side { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 18px; }
+.side-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: #fff; }
+.side-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+.cat-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cat-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: none; border: none; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--body); text-align: left; transition: background 0.15s ease, color 0.15s ease; }
+.cat-item:hover { background: var(--soft); color: var(--ink); }
+.cat-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.cat-count { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--soft); border-radius: 999px; padding: 1px 8px; flex: none; }
+.cat-item.active .cat-count { background: #fff; color: var(--accent); }
+.check-row { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--body); cursor: pointer; }
+.check-row:hover { background: var(--soft); }
+.check-row input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.check-name { flex: 1; }
+.clear-filters { background: none; border: none; color: var(--accent); font-weight: 600; font-size: 13.5px; padding: 4px 2px; text-align: left; }
+.clear-filters:hover { color: var(--accent-dark); text-decoration: underline; }
+.shop-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 2px 0 6px; }
+.shop-toolbar .muted strong { color: var(--ink); }
+.sort-wrap { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.sort-wrap select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 14px; font-weight: 500; outline: none; cursor: pointer; }
+.sort-wrap select:focus { border-color: var(--accent); }
+.shop-page .shop-cats { display: none; }
+@media (max-width: 900px) {
+  .shop-layout { grid-template-columns: 1fr; gap: 0; }
+  .shop-side { display: none; }
+  .shop-page .shop-cats { display: flex; }
+  .sort-wrap select { font-size: 16px; }
+}
