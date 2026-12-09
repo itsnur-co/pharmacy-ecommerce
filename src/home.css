@@ -41,10 +41,12 @@
 .cat-img-meta strong { color: var(--ink); font-size: 15px; }
 .cat-img-meta span { color: var(--muted); font-size: 12.5px; }
 
-.rail { display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rail { display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.rail::-webkit-scrollbar { display: none; }
 .rail .card { flex: 0 0 248px; scroll-snap-align: start; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.see-all { background: none; border: none; color: var(--accent); font-weight: 600; font-size: 14px; padding: 0; white-space: nowrap; }
+.see-all { background: none; border: none; color: var(--accent); font-weight: 600; font-size: 14px; padding: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.see-all:hover { color: var(--accent-dark); }
 
 .promo-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1440px; margin: 48px auto 8px; width: calc(100% - 48px); }
 .promo-banner { position: relative; border-radius: 20px; overflow: hidden; min-height: 250px; display: flex; align-items: center; }
@@ -114,5 +116,18 @@
 @keyframes heroFade { from { opacity: 0.3; } to { opacity: 1; } }
 @keyframes heroUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 640px) { .hero-copy { padding-left: 22px; } }
-.brand-rail { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.brand-rail { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .brand-rail .brand-card { flex: 0 0 212px; scroll-snap-align: start; }
+.brand-rail::-webkit-scrollbar { display: none; }
+
+/* ---------- Rail arrows + View All (2026-12-09): scrollbar-free carousels ---------- */
+.head-actions { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.rail-arrows { display: flex; gap: 8px; }
+.rail-arrow { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--accent); display: flex; align-items: center; justify-content: center; padding: 0; transition: background .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
+.rail-arrow:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rail-arrow:disabled { color: var(--muted); opacity: .45; cursor: default; }
+@media (max-width: 640px) {
+  .head-actions { gap: 10px; margin-bottom: 14px; }
+  .head-actions .see-all-static { display: none; }
+  .rail-arrow { width: 32px; height: 32px; }
+}
