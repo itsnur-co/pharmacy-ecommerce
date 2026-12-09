@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import { WishlistProvider } from './context/WishlistContext'
 import { NavContext } from './context/NavContext'
 import HomePage from './pages/HomePage'
+import ShopPage from './pages/ShopPage'
 import ProductPage from './pages/ProductPage'
 import CheckoutPage from './pages/CheckoutPage'
 import WishlistPage from './pages/WishlistPage'
@@ -25,6 +26,7 @@ export default function App() {
         <WishlistProvider>
           <CartProvider>
             {route.name === 'home' && <HomePage />}
+            {route.name === 'shop' && <ShopPage key={route.category || 'all'} category={route.category || 'all'} />}
             {route.name === 'product' && <ProductPage product={route.product} />}
             {route.name === 'checkout' && <CheckoutPage />}
             {route.name === 'wishlist' && <WishlistPage />}
