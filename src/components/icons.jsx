@@ -62,6 +62,12 @@ export const RxIcon = ({ size = 16 }) => (
 export const ChevronDownIcon = ({ size = 16 }) => (
   <S size={size} sw={2.8}><path d="m6 9 6 6 6-6" /></S>
 )
+export const ChevronLeftIcon = ({ size = 18 }) => (
+  <S size={size} sw={2.8}><path d="m15 18-6-6 6-6" /></S>
+)
+export const ChevronRightIcon = ({ size = 18 }) => (
+  <S size={size} sw={2.8}><path d="m9 18 6-6-6-6" /></S>
+)
 export const ArrowRightIcon = ({ size = 18 }) => (
   <S size={size} sw={2.6}><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></S>
 )
