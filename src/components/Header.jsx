@@ -7,7 +7,6 @@ import { products } from '../data/products'
 import Price from './Price'
 import { CartIcon, HeartIcon, RxIcon, SearchIcon, TruckIcon, UserIcon } from './icons'
 
-
 export default function Header({ query, setQuery, onCartOpen, onUpload }) {
   const { count } = useCart()
   const { ids } = useWishlist()
@@ -44,6 +43,7 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
 
   return (
     <header className="header">
+     <div className="header-inner">
       <button className="logo" onClick={() => go('home')}>Medi<span>Store</span></button>
       <div className="search-wrap">
         <span className="search-icon"><SearchIcon /></span>
@@ -63,6 +63,18 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
           <button className="search-clear" aria-label="Clear search" onMouseDown={(e) => { e.preventDefault(); updateQuery('') }}>×</button>
         )}
         <button className="search-go" onMouseDown={(e) => { e.preventDefault(); seeAll() }}>Search</button>
+        {open && !q.trim() && (
+          <div className="search-drop" onMouseDown={(e) => { e.preventDefault(); clearTimeout(blurTimer.current) }}>
+            <div className="search-pop">
+              <p className="search-pop-title">Popular right now</p>
+              <div className="pop-chips">
+                {POPULAR.map((term) => (
+                  <button key={term} className="pop-chip" onMouseDown={(e) => { e.preventDefault(); updateQuery(term) }}>{term}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         {open && q.trim() && (
           <div className="search-drop" onMouseDown={(e) => { e.preventDefault(); clearTimeout(blurTimer.current) }}>
             {results.length === 0 && <p className="search-none">No products found for "{q}"</p>}
@@ -106,6 +118,9 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
           {count > 0 && <span className="icon-badge">{count}</span>}
         </button>
       </div>
+     </div>
     </header>
   )
 }
+
+const POPULAR = ['Paracetamol', 'Vitamin C', 'Omron', 'Diaper', 'Glucometer', 'Sunscreen']
