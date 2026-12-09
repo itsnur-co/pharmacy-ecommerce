@@ -131,3 +131,25 @@
   .head-actions .see-all-static { display: none; }
   .rail-arrow { width: 32px; height: 32px; }
 }
+
+/* ---------- Mobile pass (2026-12-09) ---------- */
+@media (max-width: 640px) {
+  .catnav { padding: 10px 16px; }
+  .hero-inner { padding: 0 16px; }
+  .hero-copy { padding: 24px 6px; max-width: 100%; }
+  .hero-copy p { font-size: 15px; }
+  .rail { gap: 12px; }
+  .rail .card { flex-basis: 63vw; max-width: 235px; }
+  .brand-rail .brand-card { flex-basis: 168px; }
+  .cat-img-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cat-img-card img { height: 84px; }
+  .promo-duo { width: calc(100% - 32px); margin-top: 34px; }
+  .promo-banner { min-height: 215px; }
+  .promo-copy { padding: 22px 20px; }
+  .promo-copy h2 { font-size: 22px; }
+  .stat-chips { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .hero-slide { min-height: 330px; }
+  .hero-copy h2 { font-size: 26px; }
+}
