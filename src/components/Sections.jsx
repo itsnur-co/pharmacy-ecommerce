@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, HeartIcon, ZapIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
 import Price from './Price'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 
@@ -221,15 +221,6 @@ export function Faq() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="foot-top">
-        <div>
-          <p className="logo">Medi<span>Store</span></p>
-        </div>
-        <div className="value-props">
-          <div className="value-prop"><span className="vp-icon"><HeartIcon size={19} /></span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
-          <div className="value-prop"><span className="vp-icon"><ZapIcon /></span><div><strong>Tech driven</strong><small>Fast, tracked delivery</small></div></div>
-        </div>
-      </div>
       <div className="foot-grid four">
         <div>
           <h4>Quick Links</h4>
@@ -290,8 +281,13 @@ export function Footer() {
             <span className="social-dot li"><LinkedinIcon /></span>
           </div>
         </div>
+        <div className="foot-legal">
+          <h4>Trade License</h4>
+          <p>Trade License Number: TRAD/DNCC/012345/2026</p>
+          <p>DBID: 123456789</p>
+        </div>
       </div>
-      <p className="foot-note center">© 2026 MediStore. All rights reserved.<br />Trade License: TRAD/DNCC/012345/2026 · DBID: 123456789</p>
+      <p className="foot-note center">© 2026 MediStore. All rights reserved.</p>
     </footer>
   )
 }
@@ -334,7 +330,6 @@ export function Brands({ onBrand }) {
 
   return (
     <section className="section">
-      <p className="kicker">Shop by brand</p>
       <div className="section-head">
         <h2 className="section-title">Trusted brands</h2>
         <div className="rail-arrows">
