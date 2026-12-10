@@ -777,3 +777,6 @@ svg { flex: none; }
 /* Footer credit link */
 .foot-credit { color: var(--accent); font-weight: 600; text-decoration: none; }
 .foot-credit:hover { text-decoration: underline; }
+
+/* Auth card: green panel flush with the card edge (2026-12-10) */
+.auth-wrap { padding: 0; width: calc(100% - 48px); }
