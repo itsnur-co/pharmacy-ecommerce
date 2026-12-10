@@ -224,7 +224,6 @@ export function Footer() {
       <div className="foot-top">
         <div>
           <p className="logo">Medi<span>Store</span></p>
-          <p className="foot-tag">The primary healthcare platform for Bangladesh</p>
         </div>
         <div className="value-props">
           <div className="value-prop"><span className="vp-icon"><HeartIcon size={19} /></span><div><strong>Customer centric</strong><small>Care in every order</small></div></div>
@@ -273,11 +272,6 @@ export function Footer() {
             <span className="logo-tile"><img src="/logos/steadfast.png" alt="Steadfast" /></span>
           </div>
         </div>
-        <div className="foot-legal">
-          <h4>Trade License</h4>
-          <p>Trade License Number: TRAD/DNCC/012345/2026</p>
-          <p>DBID: 123456789</p>
-        </div>
       </div>
       <div className="foot-apps">
         <div>
@@ -297,7 +291,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="foot-note center">© 2026 MediStore. All rights reserved. · Pharmacy e-commerce demo, built with React</p>
+      <p className="foot-note center">© 2026 MediStore. All rights reserved.<br />Trade License: TRAD/DNCC/012345/2026 · DBID: 123456789</p>
     </footer>
   )
 }
@@ -348,7 +342,6 @@ export function Brands({ onBrand }) {
           <button className="rail-arrow" onClick={() => scrollRail(1)} disabled={!canRight} aria-label="Scroll brands right"><ChevronRightIcon /></button>
         </div>
       </div>
-      <p className="brands-sub">Every product is sourced from verified manufacturers and checked by our pharmacists. Tap a brand to see its products.</p>
       <div className="brand-rail" ref={railRef} onScroll={updateArrows}>
         {BRANDS.map((b) => (
           <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
