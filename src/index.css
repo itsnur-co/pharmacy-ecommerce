@@ -780,3 +780,7 @@ svg { flex: none; }
 
 /* Auth card: green panel flush with the card edge (2026-12-10) */
 .auth-wrap { padding: 0; width: calc(100% - 48px); }
+
+/* Footer social icons as brand images (2026-12-10) */
+.social-dot { background: transparent; border: none; width: 36px; height: 36px; }
+.social-dot img { width: 100%; height: 100%; object-fit: contain; display: block; }
