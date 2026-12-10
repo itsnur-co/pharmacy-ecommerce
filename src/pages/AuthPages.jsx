@@ -2,7 +2,11 @@ import { useState } from 'react'
 import PageShell from '../components/PageShell'
 import { useAuth } from '../context/AuthContext'
 import { useNav } from '../context/NavContext'
-import { CheckIcon, LockIcon, MailIcon, ShieldIcon, TruckIcon, UserIcon } from '../components/icons'
+import { CheckIcon, LockIcon, MailIcon, PhoneIcon, ShieldIcon, TruckIcon, UserIcon } from '../components/icons'
+
+const isEmail = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())
+const normalizePhone = (v) => v.replace(/[\s-]/g, '').replace(/^\+880/, '0')
+const isPhone = (v) => /^01[3-9]\d{8}$/.test(normalizePhone(v))
 
 function AuthShell({ title, sub, children, foot }) {
   const { go } = useNav()
@@ -31,17 +35,19 @@ function AuthShell({ title, sub, children, foot }) {
     </PageShell>
   )
 }
+
 export function LoginPage() {
   const { login } = useAuth()
   const { go } = useNav()
-  const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
   const submit = () => {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setError('Please enter a valid email address.'); return }
+    const id = identifier.trim()
+    if (!isEmail(id) && !isPhone(id)) { setError('Please enter a valid email address or mobile number (01XXXXXXXXX).'); return }
     if (password.length < 4) { setError('Password must be at least 4 characters for this demo.'); return }
-    login(email)
+    login(isEmail(id) ? id : normalizePhone(id))
     go('home')
   }
 
@@ -49,10 +55,10 @@ export function LoginPage() {
     <AuthShell
       title="Welcome back"
       sub="Log in to order faster, track deliveries and manage your prescriptions."
-      foot={<p className="hint">Demo login. Any email works, nothing is sent to a server.</p>}
+      foot={<p className="hint">Demo login. Any email or mobile number works, nothing is sent to a server.</p>}
     >
-      <label className="field icon-field">Email
-        <span className="input-wrap"><span className="input-ic"><MailIcon size={18} /></span><input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></span>
+      <label className="field icon-field">Email or mobile number
+        <span className="input-wrap"><span className="input-ic">{identifier && !identifier.includes('@') ? <PhoneIcon size={17} /> : <MailIcon size={18} />}</span><input value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@example.com or 01XXXXXXXXX" autoComplete="username" /></span>
       </label>
       <label className="field icon-field">Password
         <span className="input-wrap"><span className="input-ic"><LockIcon size={17} /></span><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" /></span>
@@ -63,19 +69,22 @@ export function LoginPage() {
     </AuthShell>
   )
 }
+
 export function RegisterPage() {
   const { register } = useAuth()
   const { go } = useNav()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
   const submit = () => {
     if (name.trim().length < 2) { setError('Please enter your full name.'); return }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setError('Please enter a valid email address.'); return }
+    if (!isEmail(email)) { setError('Please enter a valid email address.'); return }
+    if (!isPhone(phone)) { setError('Please enter a valid mobile number (01XXXXXXXXX).'); return }
     if (password.length < 4) { setError('Password must be at least 4 characters for this demo.'); return }
-    register(name.trim(), email)
+    register(name.trim(), email.trim(), normalizePhone(phone))
     go('home')
   }
 
@@ -90,6 +99,9 @@ export function RegisterPage() {
       </label>
       <label className="field icon-field">Email
         <span className="input-wrap"><span className="input-ic"><MailIcon size={18} /></span><input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></span>
+      </label>
+      <label className="field icon-field">Mobile number
+        <span className="input-wrap"><span className="input-ic"><PhoneIcon size={17} /></span><input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" autoComplete="tel" /></span>
       </label>
       <label className="field icon-field">Password
         <span className="input-wrap"><span className="input-ic"><LockIcon size={17} /></span><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Choose a password" /></span>
