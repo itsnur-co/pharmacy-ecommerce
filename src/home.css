@@ -153,3 +153,16 @@
   .hero-slide { min-height: 330px; }
   .hero-copy h2 { font-size: 26px; }
 }
+
+/* ---------- Sticky header + category row with arrows (2026-12-10) ---------- */
+.sticky-head { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(6px); }
+.sticky-head .header { border-bottom: none; }
+.catnav-wrap { display: flex; align-items: center; gap: 6px; max-width: 1440px; margin: 0 auto; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.catnav-wrap .catnav { flex: 1; min-width: 0; max-width: none; margin: 0; padding: 10px 2px; scroll-behavior: smooth; }
+.catnav-arrow { flex: none; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(16, 24, 20, 0.06); transition: border-color 0.18s ease, color 0.18s ease; }
+.catnav-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.catnav-arrow svg { width: 17px; height: 17px; }
+@media (max-width: 640px) {
+  .catnav-wrap { padding: 0 8px; }
+  .catnav-arrow { width: 28px; height: 28px; }
+}
