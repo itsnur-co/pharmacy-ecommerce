@@ -96,11 +96,13 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
       </div>
       <div className="header-actions">
         <button className="upload-btn" onClick={onUpload}><RxIcon /> Upload Prescription</button>
-        <button className="icon-btn" onClick={() => go('track')} aria-label="Track Order" title="Track Order">
+        <button className="h-action" onClick={() => go('track')} aria-label="Track Order" title="Track Order">
           <TruckIcon />
+          <small>Track</small>
         </button>
-        <button className="icon-btn" onClick={() => go('wishlist')} aria-label="Wishlist" title="Wishlist">
+        <button className="h-action" onClick={() => go('wishlist')} aria-label="Wishlist" title="Wishlist">
           <HeartIcon />
+          <small>Wishlist</small>
           {ids.length > 0 && <span className="icon-badge">{ids.length}</span>}
         </button>
         {user ? (
@@ -109,12 +111,14 @@ export default function Header({ query, setQuery, onCartOpen, onUpload }) {
             <button className="link-btn" onClick={logout}>Log out</button>
           </>
         ) : (
-          <button className="icon-btn" onClick={() => go('login')} aria-label="Account" title="Log in">
+          <button className="h-action" onClick={() => go('login')} aria-label="Account" title="Log in">
             <UserIcon />
+            <small>Login</small>
           </button>
         )}
-        <button className="icon-btn" data-cart-anchor onClick={onCartOpen} aria-label="Cart" title="Cart">
+        <button className="h-action" data-cart-anchor onClick={onCartOpen} aria-label="Cart" title="Cart">
           <CartIcon />
+          <small>Cart</small>
           {count > 0 && <span className="icon-badge">{count}</span>}
         </button>
       </div>
