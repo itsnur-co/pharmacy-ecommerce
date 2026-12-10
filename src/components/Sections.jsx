@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
+import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
 import Price from './Price'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 
@@ -275,10 +275,10 @@ export function Footer() {
         <div className="social-block">
           <h4>Connect in Social</h4>
           <div className="social-row">
-            <span className="social-dot fb"><FacebookIcon /></span>
-            <span className="social-dot yt"><YoutubeIcon /></span>
-            <span className="social-dot ig"><InstagramIcon /></span>
-            <span className="social-dot li"><LinkedinIcon /></span>
+            <span className="social-dot"><img src="/images/social-facebook.png" alt="Facebook" /></span>
+            <span className="social-dot"><img src="/images/social-youtube.png" alt="YouTube" /></span>
+            <span className="social-dot"><img src="/images/social-instagram.png" alt="Instagram" /></span>
+            <span className="social-dot"><img src="/images/social-linkedin.png" alt="LinkedIn" /></span>
           </div>
         </div>
         <div className="foot-legal">
