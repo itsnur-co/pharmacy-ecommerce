@@ -14,8 +14,10 @@ export function AuthProvider({ children }) {
     if (u) localStorage.setItem('ms_user', JSON.stringify(u))
     else localStorage.removeItem('ms_user')
   }
-  const login = (email) => save({ name: email.split('@')[0].replace(/^\w/, (c) => c.toUpperCase()), email })
-  const register = (name, email) => save({ name, email })
+  const login = (identifier) => save(identifier.includes('@')
+    ? { name: identifier.split('@')[0].replace(/^\w/, (c) => c.toUpperCase()), email: identifier }
+    : { name: 'Customer', phone: identifier })
+  const register = (name, email, phone) => save({ name, email, phone })
   const logout = () => save(null)
 
   const value = useMemo(() => ({ user, login, register, logout }), [user])
