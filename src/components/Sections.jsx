@@ -287,7 +287,7 @@ export function Footer() {
           <p>DBID: 123456789</p>
         </div>
       </div>
-      <p className="foot-note center">© 2026 MediStore. All rights reserved.</p>
+      <p className="foot-note center">© 2026 MediStore. All rights reserved. · Design &amp; developed by <a className="foot-credit" href="https://dhaka-bd.org" target="_blank" rel="noreferrer">dhaka-bd</a></p>
     </footer>
   )
 }
