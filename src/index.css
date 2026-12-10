@@ -755,3 +755,6 @@ svg { flex: none; }
   .h-action .icon-badge { top: -2px; right: 0; }
   .upload-btn { background: var(--accent-soft); border-color: transparent; }
 }
+
+/* Delivery partners sit at the right end of the partner row (2026-12-10) */
+.partner-row > .partner-block:last-child { justify-self: end; }
