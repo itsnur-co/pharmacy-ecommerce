@@ -787,3 +787,8 @@ svg { flex: none; }
 
 /* Social icons reverted to colored circles (2026-12-10) */
 .social-dot { width: 34px; height: 34px; border: 1px solid var(--line); background: #fff; }
+
+/* Social block further left, other footer columns untouched (2026-12-10) */
+@media (min-width: 861px) {
+  .foot-apps .social-block { transform: translateX(-66px); }
+}
