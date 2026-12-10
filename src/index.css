@@ -725,11 +725,33 @@ svg { flex: none; }
 
 @media (max-width: 480px) {
   /* Track-order icon also lives in the footer; drop it here so the header row fits */
-  .header-actions .icon-btn[aria-label="Track Order"] { display: none; }
+  .header-actions .h-action[aria-label="Track Order"] { display: none; }
 }
 
 @media (max-width: 380px) {
   .grid { gap: 10px; padding-left: 12px; padding-right: 12px; }
   .section { padding-left: 12px; padding-right: 12px; }
   .card-img { height: 112px; }
+}
+
+/* ---------- Premium header actions (2026-12-10): thin icons, labels, soft upload pill ---------- */
+.header-actions { gap: 4px; }
+.header-actions svg { stroke-width: 1.7px; }
+.h-action { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 58px; padding: 6px 8px 5px; background: none; border: none; border-radius: 12px; color: var(--ink); cursor: pointer; transition: background 0.18s ease, color 0.18s ease; }
+.h-action svg { width: 23px; height: 23px; }
+.h-action small { font-size: 11px; font-weight: 600; line-height: 1.1; letter-spacing: 0.01em; color: var(--muted); transition: color 0.18s ease; }
+.h-action:hover { background: var(--soft); color: var(--accent); }
+.h-action:hover small { color: var(--accent); }
+.h-action .icon-badge { top: -1px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; }
+.upload-btn { background: var(--accent-soft); border-color: transparent; padding: 10px 18px; font-weight: 700; align-self: center; }
+.upload-btn:hover { background: color-mix(in srgb, var(--accent) 15%, white); }
+.account-chip { align-self: center; }
+.link-btn { align-self: center; }
+
+@media (max-width: 640px) {
+  .h-action { min-width: 0; padding: 6px 7px; border-radius: 10px; }
+  .h-action svg { width: 21px; height: 21px; }
+  .h-action small { display: none; }
+  .h-action .icon-badge { top: -2px; right: 0; }
+  .upload-btn { background: var(--accent-soft); border-color: transparent; }
 }
