@@ -542,7 +542,7 @@ svg { flex: none; }
 .pd-meta li svg { color: var(--accent); flex: none; margin-top: 1px; }
 
 /* ---------- Client corrections (2026-12-08): header container, bigger search, footer alignment ---------- */
-.header { padding: 0; animation: headerDrop 0.45s ease both; }
+.header { padding: 0; }
 @keyframes headerDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 .header-inner { max-width: 1440px; margin: 0 auto; width: 100%; padding: 14px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
 .search-wrap { flex: 1 1 420px; max-width: 840px; height: 54px; }
@@ -556,7 +556,7 @@ svg { flex: none; }
 .pop-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .catnav button { transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
 .see-all-static { color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; }
-.partner-row { grid-template-columns: 1.3fr 1fr 0.9fr; align-items: start; }
+.partner-row { grid-template-columns: 1.3fr 1fr; align-items: start; }
 .foot-apps { display: grid; grid-template-columns: 1.3fr 1fr 0.9fr; align-items: start; }
 .foot-apps .social-block { justify-self: center; text-align: center; }
 .foot-apps .social-block .social-row { justify-content: center; }
@@ -671,7 +671,7 @@ svg { flex: none; }
 }
 
 /* ---------- Mobile pass (2026-12-09): full mobile-friendliness ---------- */
-html, body { overflow-x: clip; }
+#root { overflow-x: clip; }
 
 @media (max-width: 640px) {
   /* Header: logo + actions on row 1, full-width search on row 2 */
