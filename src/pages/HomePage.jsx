@@ -106,6 +106,12 @@ export default function HomePage() {
     return () => clearInterval(t)
   }, [])
 
+  const catnavRef = useRef(null)
+  const scrollCatnav = (dir) => {
+    const el = catnavRef.current
+    if (el) el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.7), behavior: 'smooth' })
+  }
+
   const searching = query.trim().length > 0
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase()
@@ -145,9 +151,12 @@ export default function HomePage() {
 
   return (
     <div>
+     <div className="sticky-head">
       <Header query={query} setQuery={setQuery} onCartOpen={() => setCartOpen(true)} onUpload={() => setUploadOpen(true)} />
 
-      <nav className="catnav">
+      <div className="catnav-wrap">
+        <button className="catnav-arrow" onClick={() => scrollCatnav(-1)} aria-label="Scroll categories left"><ChevronLeftIcon /></button>
+        <nav className="catnav" ref={catnavRef}>
         {categories.map((c) => {
           const Icon = CAT_ICONS[c.id]
           return (
@@ -159,7 +168,10 @@ export default function HomePage() {
         })}
         <button onClick={() => setUploadOpen(true)}><RxIcon size={16} /> Upload Prescription</button>
         <button onClick={() => go('track')}><TruckIcon size={16} /> Track Order</button>
-      </nav>
+        </nav>
+        <button className="catnav-arrow" onClick={() => scrollCatnav(1)} aria-label="Scroll categories right"><ChevronRightIcon /></button>
+      </div>
+     </div>
 
       <section className="hero-slider">
         <div className="hero-slide" key={slide}>
