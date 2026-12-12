@@ -6,6 +6,7 @@ import UploadPrescription from '../components/UploadPrescription'
 import SalePopup from '../components/SalePopup'
 import { Brands, Footer } from '../components/Sections'
 import { categories, products } from '../data/products'
+import { asset } from '../lib/assets'
 import { useNav } from '../context/NavContext'
 import { PillIcon, GridIcon, LeafIcon, DropletIcon, BottleIcon, PulseIcon, AidIcon, ZapIcon, HeartIcon, SparklesIcon, SmileIcon, BandageIcon, HomeIcon, RxIcon, TruckIcon, ChevronLeftIcon, ChevronRightIcon, ArrowRightIcon } from '../components/icons'
 
@@ -27,24 +28,24 @@ const CAT_ICONS = {
 import '../home.css'
 
 const CAT_IMAGES = {
-  medicine: '/images/p3.webp',
-  vitamins: '/images/p9.webp',
-  'personal-care': '/images/p7.webp',
-  'baby-care': '/images/p6.webp',
-  devices: '/images/p10.webp',
-  'first-aid': '/images/p8.webp',
-  'diabetes-care': '/images/p4.webp',
-  'skin-care': '/images/p12.webp',
-  'dental-care': '/images/p2.webp',
-  herbal: '/images/p5.webp',
-  surgical: '/images/p1.webp',
-  'home-care': '/images/p11.webp',
+  medicine: asset('images/products/p3.webp'),
+  vitamins: asset('images/products/p9.webp'),
+  'personal-care': asset('images/products/p7.webp'),
+  'baby-care': asset('images/products/p6.webp'),
+  devices: asset('images/products/p10.webp'),
+  'first-aid': asset('images/products/p8.webp'),
+  'diabetes-care': asset('images/products/p4.webp'),
+  'skin-care': asset('images/products/p12.webp'),
+  'dental-care': asset('images/products/p2.webp'),
+  herbal: asset('images/products/p5.webp'),
+  surgical: asset('images/products/p1.webp'),
+  'home-care': asset('images/products/p11.webp'),
 }
 
 const SLIDES = [
-  { img: '/images/hero.webp', dark: false, kicker: 'Online pharmacy · Bangladesh', title: 'Your health, delivered.', text: 'Genuine medicines, lab tests and doctor consultations in one place. Order in minutes, delivered to your door.', cta: 'shop' },
-  { img: '/images/promo.webp', dark: true, kicker: 'Winter wellness sale', title: 'Up to 30% off wellness essentials', text: 'Vitamins, supplements and everyday care from brands you trust, at honest prices.', cta: 'vitamins' },
-  { img: '/images/p1.webp', dark: false, kicker: 'Prescription orders', title: 'Upload a prescription. We handle the rest.', text: 'Send a photo of your prescription and our licensed pharmacists prepare your order and call to confirm.', cta: 'upload' },
+  { img: asset('images/banners/hero.webp'), dark: false, kicker: 'Online pharmacy · Bangladesh', title: 'Your health, delivered.', text: 'Genuine medicines, lab tests and doctor consultations in one place. Order in minutes, delivered to your door.', cta: 'shop' },
+  { img: asset('images/banners/promo.webp'), dark: true, kicker: 'Winter wellness sale', title: 'Up to 30% off wellness essentials', text: 'Vitamins, supplements and everyday care from brands you trust, at honest prices.', cta: 'vitamins' },
+  { img: asset('images/products/p1.webp'), dark: false, kicker: 'Prescription orders', title: 'Upload a prescription. We handle the rest.', text: 'Send a photo of your prescription and our licensed pharmacists prepare your order and call to confirm.', cta: 'upload' },
 ]
 
 function RailSection({ id, kicker, title, count, onViewAll, children }) {
