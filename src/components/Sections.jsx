@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PillIcon, UploadIcon, DoctorIcon, LabIcon, StarIcon, FacebookIcon, YoutubeIcon, InstagramIcon, LinkedinIcon, AppleIcon, PlayIcon, ChevronLeftIcon, ChevronRightIcon } from './icons'
 import Price from './Price'
+import { asset } from '../lib/assets'
 import { services, concerns, collections, doctors, labTests, faqs } from '../data/products'
 
 export function TopBar() {
@@ -246,21 +247,21 @@ export function Footer() {
           <h4>Online Payment Partners</h4>
           <p className="partner-note">Verified by SSLCommerz</p>
           <div className="pay-tiles">
-            <span className="logo-tile"><img src="/logos/bkash.png" alt="bKash" /></span>
-            <span className="logo-tile"><img src="/logos/nagad.png" alt="Nagad" /></span>
-            <span className="logo-tile"><img src="/logos/roket.webp" alt="Rocket" /></span>
-            <span className="logo-tile"><img src="/logos/upay.webp" alt="Upay" /></span>
-            <span className="logo-tile"><img src="/logos/visa.webp" alt="VISA" /></span>
-            <span className="logo-tile"><img src="/logos/mastercard.webp" alt="Mastercard" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/bkash.png')} alt="bKash" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/nagad.png')} alt="Nagad" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/roket.webp')} alt="Rocket" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/upay.webp')} alt="Upay" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/visa.webp')} alt="VISA" /></span>
+            <span className="logo-tile"><img src={asset('logos/payment/mastercard.webp')} alt="Mastercard" /></span>
           </div>
         </div>
         <div className="partner-block">
           <h4>Delivery Partners</h4>
           <p className="partner-note">Nationwide coverage</p>
           <div className="pay-tiles">
-            <span className="logo-tile"><img src="/logos/pathao.png" alt="Pathao" /></span>
-            <span className="logo-tile"><img src="/logos/redx.png" alt="REDX" /></span>
-            <span className="logo-tile"><img src="/logos/steadfast.png" alt="Steadfast" /></span>
+            <span className="logo-tile"><img src={asset('logos/delivery/pathao.png')} alt="Pathao" /></span>
+            <span className="logo-tile"><img src={asset('logos/delivery/redx.png')} alt="REDX" /></span>
+            <span className="logo-tile"><img src={asset('logos/delivery/steadfast.png')} alt="Steadfast" /></span>
           </div>
         </div>
       </div>
@@ -340,7 +341,7 @@ export function Brands({ onBrand }) {
       <div className="brand-rail" ref={railRef} onScroll={updateArrows}>
         {BRANDS.map((b) => (
           <button key={b.key} className="brand-card" onClick={() => onBrand && onBrand(b.key)}>
-            <img className="brand-logo" src={'/logos/brands/' + b.logo} alt={b.name} loading="lazy" />
+            <img className="brand-logo" src={asset('logos/brands/' + b.logo)} alt={b.name} loading="lazy" />
             <span className="brand-desc">{b.desc}</span>
           </button>
         ))}
